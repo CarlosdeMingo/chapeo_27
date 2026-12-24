@@ -144,6 +144,15 @@ public class HumanShotProvider : MonoBehaviour, IShotProvider
     private Vector2 GetMouseWorldPosition(Mouse mouse)
     {
         Vector2 screenPos = mouse.position.ReadValue();
-        return cam.ScreenToWorldPoint(screenPos); // orthographic camera: z does not matter
+
+        // The camera may be tilted and in perspective: cast a ray from the mouse onto the z = 0 plane,
+        // where the 2D physics lives. This also works with an orthographic top-down camera.
+        Ray ray = cam.ScreenPointToRay(screenPos);
+        Plane fieldPlane = new Plane(Vector3.forward, Vector3.zero);
+        if (fieldPlane.Raycast(ray, out float distance))
+        {
+            return ray.GetPoint(distance);
+        }
+        return cam.ScreenToWorldPoint(screenPos); // fallback: the ray is parallel to the field
     }
 }
