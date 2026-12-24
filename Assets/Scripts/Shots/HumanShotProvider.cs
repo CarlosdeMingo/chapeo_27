@@ -1,0 +1,149 @@
+// Descripción: disparo del jugador humano con el ratón (Input System nuevo): seleccionar, arrastrar y soltar como un tirachinas.
+
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Implementación humana de IShotProvider. Durante el turno permite hacer clic en una chapa propia,
+/// arrastrar para apuntar (dirección contraria al arrastre) y soltar para crear un ShotCommand.
+/// </summary>
+[RequireComponent(typeof(LineRenderer))]
+public class HumanShotProvider : MonoBehaviour, IShotProvider
+{
+    [Header("References")]
+    [Tooltip("Cámara para convertir la posición del ratón a coordenadas del mundo. Si se deja vacía, usa Camera.main.")]
+    [SerializeField] private Camera cam;
+
+    [Header("Shot settings")]
+    [Tooltip("Distancia de arrastre (unidades del mundo) que da la fuerza máxima.")]
+    [SerializeField] private float maxDragDistance = 3f;
+    [Tooltip("Arrastres más cortos que esto se consideran un clic sin disparo.")]
+    [SerializeField] private float minDragDistance = 0.2f;
+    [Tooltip("Impulso que recibe la chapa con el arrastre máximo.")]
+    [SerializeField] private float maxForce = 15f;
+
+    private LineRenderer aimLine;
+    private List<Chapa> team;
+    private Action<ShotCommand> onShotReady;
+    private Chapa selected;
+    private bool isActive;
+
+    private void Awake()
+    {
+        aimLine = GetComponent<LineRenderer>();
+        aimLine.positionCount = 2;
+        aimLine.enabled = false;
+
+        if (cam == null) cam = Camera.main;
+    }
+
+    /// <summary>
+    /// Empieza el turno del jugador humano.
+    /// </summary>
+    /// <param name="team">Chapas que el jugador puede seleccionar.</param>
+    /// <param name="onShotReady">Se llama una vez cuando el jugador suelta un disparo válido.</param>
+    public void BeginTurn(List<Chapa> team, Action<ShotCommand> onShotReady)
+    {
+        this.team = team;
+        this.onShotReady = onShotReady;
+        isActive = true;
+    }
+
+    /// <summary>
+    /// Cancela el turno: quita la selección y deja de leer el ratón.
+    /// </summary>
+    public void CancelTurn()
+    {
+        ClearSelection();
+        isActive = false;
+        onShotReady = null;
+    }
+
+    private void Update()
+    {
+        if (!isActive) return;
+
+        Mouse mouse = Mouse.current;
+        if (mouse == null) return; // no mouse connected
+
+        Vector2 mouseWorld = GetMouseWorldPosition(mouse);
+
+        if (mouse.leftButton.wasPressedThisFrame)
+        {
+            TrySelect(mouseWorld);
+        }
+        else if (selected != null && mouse.leftButton.isPressed)
+        {
+            UpdateAimLine(GetPullVector(mouseWorld));
+        }
+        else if (selected != null && mouse.leftButton.wasReleasedThisFrame)
+        {
+            Release(mouseWorld);
+        }
+    }
+
+    private void TrySelect(Vector2 mouseWorld)
+    {
+        Collider2D hit = Physics2D.OverlapPoint(mouseWorld);
+        if (hit == null) return;
+
+        Chapa chapa = hit.GetComponent<Chapa>();
+        if (chapa == null || !team.Contains(chapa)) return; // only own chapas
+
+        selected = chapa;
+        selected.SetHighlight(true);
+        aimLine.enabled = true;
+        UpdateAimLine(Vector2.zero);
+    }
+
+    private void Release(Vector2 mouseWorld)
+    {
+        Vector2 pull = GetPullVector(mouseWorld);
+
+        if (pull.magnitude < minDragDistance)
+        {
+            ClearSelection(); // too short: just a click, no shot
+            return;
+        }
+
+        Vector2 impulse = pull / maxDragDistance * maxForce;
+        ShotCommand shot = new ShotCommand(selected, impulse);
+
+        // Copy the callback before clearing: the receiver may call BeginTurn again right away
+        Action<ShotCommand> callback = onShotReady;
+        ClearSelection();
+        isActive = false;
+        onShotReady = null;
+
+        callback?.Invoke(shot);
+    }
+
+    /// <summary>Slingshot: from the mouse towards the chapa, clamped to the max distance.</summary>
+    private Vector2 GetPullVector(Vector2 mouseWorld)
+    {
+        Vector2 pull = (Vector2)selected.transform.position - mouseWorld;
+        return Vector2.ClampMagnitude(pull, maxDragDistance);
+    }
+
+    private void UpdateAimLine(Vector2 pull)
+    {
+        Vector2 start = selected.transform.position;
+        aimLine.SetPosition(0, start);
+        aimLine.SetPosition(1, start + pull); // shows where the chapa will go
+    }
+
+    private void ClearSelection()
+    {
+        if (selected != null) selected.SetHighlight(false);
+        selected = null;
+        aimLine.enabled = false;
+    }
+
+    private Vector2 GetMouseWorldPosition(Mouse mouse)
+    {
+        Vector2 screenPos = mouse.position.ReadValue();
+        return cam.ScreenToWorldPoint(screenPos); // orthographic camera: z does not matter
+    }
+}
