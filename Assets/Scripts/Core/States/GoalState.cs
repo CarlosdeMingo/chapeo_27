@@ -5,11 +5,14 @@ using UnityEngine;
 /// <summary>
 /// Gol. Suma el gol en MatchData y lanza el evento de gol del GameManager. Si era gol de oro,
 /// la partida termina; si no, tras la celebración saca el equipo que ha encajado.
+/// Como la pelota puede entrar después de que haya pasado el turno, el estado que detecta el gol
+/// indica si el turno del que disparó ya se había descontado.
 /// </summary>
 public class GoalState : IState
 {
     private readonly GameManager gm;
     private readonly TeamSide scorer;
+    private readonly bool turnAlreadyUsed;
     private float celebrationTimer;
     private bool matchOver;
 
@@ -18,13 +21,15 @@ public class GoalState : IState
     /// </summary>
     /// <param name="gm">Contexto de la partida.</param>
     /// <param name="scorer">Equipo que ha marcado.</param>
-    public GoalState(GameManager gm, TeamSide scorer)
+    /// <param name="turnAlreadyUsed">True si el turno ya se había descontado antes del gol.</param>
+    public GoalState(GameManager gm, TeamSide scorer, bool turnAlreadyUsed)
     {
         this.gm = gm;
         this.scorer = scorer;
+        this.turnAlreadyUsed = turnAlreadyUsed;
     }
 
-    /// <summary>Para todo, suma el gol y termina el turno del que ha disparado.</summary>
+    /// <summary>Para todo, suma el gol y, si hace falta, termina el turno del que ha disparado.</summary>
     public void Enter()
     {
         gm.RestDetector.StopAll();
@@ -35,7 +40,15 @@ public class GoalState : IState
         gm.NotifyGoal(scorer);
 
         // The team that conceded kicks off next
-        matchOver = wasGoldenGoal || gm.Data.FinishTurn(scorer.Opposite());
+        if (turnAlreadyUsed)
+        {
+            matchOver = wasGoldenGoal || !gm.Data.HasTurnsLeft();
+            gm.Data.GiveTurnTo(scorer.Opposite());
+        }
+        else
+        {
+            matchOver = wasGoldenGoal || gm.Data.FinishTurn(scorer.Opposite());
+        }
         celebrationTimer = gm.Settings.GoalCelebrationTime;
     }
 

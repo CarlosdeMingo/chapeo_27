@@ -15,5 +15,5 @@ MonoBehaviour:
   turnsPerTeam: 12
   turnTimeLimit: 15
   goldenGoalTurns: 4
-  maxSimulationTime: 8
+  turnHandoverTime: 2
   goalCelebrationTime: 1.5

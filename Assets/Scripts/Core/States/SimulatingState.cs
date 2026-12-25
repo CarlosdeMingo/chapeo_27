@@ -1,13 +1,15 @@
-// Descripción: estado de simulación. Ejecuta el disparo y espera a que todo se pare; escucha los goles mientras tanto.
+// Descripción: estado de simulación. Ejecuta el disparo y, en cuanto todo se para o pasa un tiempo corto, da paso al siguiente turno.
 
 using UnityEngine;
 
 /// <summary>
-/// Simulación tras un disparo. Ejecuta el ShotCommand (patrón Command) y espera a que el
-/// RestDetector diga que todo está parado, con un tiempo máximo de seguridad. Solo aquí se
-/// escuchan las porterías, así que un gol fuera de la simulación se ignora sin ningún if.
+/// Simulación tras un disparo. Ejecuta el ShotCommand (patrón Command) y pasa a cerrar el turno
+/// cuando el RestDetector dice que todo está parado o cuando pasa el tiempo de relevo
+/// (MatchSettings.TurnHandoverTime), lo que ocurra antes. Las cosas pueden seguir moviéndose
+/// durante el turno siguiente, para que el juego sea más dinámico.
+/// Si entra un gol aquí, cuenta como el turno del que acaba de disparar.
 /// </summary>
-public class SimulatingState : IState
+public class SimulatingState : IState, IGoalListener
 {
     private readonly GameManager gm;
     private readonly ShotCommand shot;
@@ -24,41 +26,35 @@ public class SimulatingState : IState
         this.shot = shot;
     }
 
-    /// <summary>Se suscribe a las porterías y ejecuta el disparo.</summary>
+    /// <summary>Ejecuta el disparo.</summary>
     public void Enter()
     {
         elapsed = 0f;
         gm.RestDetector.ResetTimer();
-        gm.HomeGoal.OnGoalScored += OnGoal;
-        gm.AwayGoal.OnGoalScored += OnGoal;
         shot.Execute();
     }
 
-    /// <summary>Espera al reposo o al tiempo máximo.</summary>
+    /// <summary>Espera al reposo o al tiempo de relevo, sin parar nada.</summary>
     public void Tick()
     {
         elapsed += Time.deltaTime;
 
-        if (gm.RestDetector.CheckRest(Time.deltaTime))
+        bool allStopped = gm.RestDetector.CheckRest(Time.deltaTime);
+        if (allStopped || elapsed >= gm.Settings.TurnHandoverTime)
         {
-            gm.ChangeState(new ResolveTurnState(gm));
-        }
-        else if (elapsed >= gm.Settings.MaxSimulationTime)
-        {
-            gm.RestDetector.StopAll(); // safety: never wait forever
             gm.ChangeState(new ResolveTurnState(gm));
         }
     }
 
-    /// <summary>Se desuscribe de las porterías.</summary>
-    public void Exit()
-    {
-        gm.HomeGoal.OnGoalScored -= OnGoal;
-        gm.AwayGoal.OnGoalScored -= OnGoal;
-    }
+    /// <summary>No hay nada que limpiar.</summary>
+    public void Exit() { }
 
-    private void OnGoal(TeamSide scorer)
+    /// <summary>
+    /// Gol durante la simulación: el turno del que ha disparado todavía no se ha descontado.
+    /// </summary>
+    /// <param name="scorer">Equipo que ha marcado.</param>
+    public void HandleGoal(TeamSide scorer)
     {
-        gm.ChangeState(new GoalState(gm, scorer));
+        gm.ChangeState(new GoalState(gm, scorer, false));
     }
 }

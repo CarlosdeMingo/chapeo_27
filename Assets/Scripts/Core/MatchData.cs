@@ -79,9 +79,19 @@ public class MatchData
             StartGoldenGoal();
         }
 
-        // If the preferred team has no turns left, the other one plays
-        CurrentTurn = GetTurnsLeft(preferredNext) > 0 ? preferredNext : preferredNext.Opposite();
+        GiveTurnTo(preferredNext);
         return false;
+    }
+
+    /// <summary>
+    /// Da el siguiente turno a un equipo sin gastar ningún turno. Se usa cuando entra un gol
+    /// después de que el turno del que disparó ya se haya descontado (la pelota seguía rodando).
+    /// Si ese equipo no tiene turnos, juega el otro.
+    /// </summary>
+    /// <param name="preferredNext">Equipo que debería jugar (normalmente el que ha encajado).</param>
+    public void GiveTurnTo(TeamSide preferredNext)
+    {
+        CurrentTurn = GetTurnsLeft(preferredNext) > 0 ? preferredNext : preferredNext.Opposite();
     }
 
     /// <summary>
@@ -95,7 +105,11 @@ public class MatchData
         return MatchResult.Draw;
     }
 
-    private bool HasTurnsLeft()
+    /// <summary>
+    /// Indica si a algún equipo le quedan turnos (en la parte normal o en el gol de oro).
+    /// </summary>
+    /// <returns>True si la partida puede seguir.</returns>
+    public bool HasTurnsLeft()
     {
         return homeTurnsLeft > 0 || awayTurnsLeft > 0;
     }

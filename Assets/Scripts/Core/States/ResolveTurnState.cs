@@ -2,9 +2,10 @@
 
 /// <summary>
 /// Fin de un turno sin gol. Las reglas están en MatchData.FinishTurn; este estado solo decide
-/// a qué estado pasar con el resultado.
+/// a qué estado pasar con el resultado. Dura un frame, pero un gol puede entrar justo en ese
+/// momento: en ese caso el turno ya está descontado.
 /// </summary>
-public class ResolveTurnState : IState
+public class ResolveTurnState : IState, IGoalListener
 {
     private readonly GameManager gm;
     private bool matchOver;
@@ -33,4 +34,13 @@ public class ResolveTurnState : IState
 
     /// <summary>No hay nada que limpiar.</summary>
     public void Exit() { }
+
+    /// <summary>
+    /// Gol justo al cerrar el turno: el turno ya se ha descontado en Enter.
+    /// </summary>
+    /// <param name="scorer">Equipo que ha marcado.</param>
+    public void HandleGoal(TeamSide scorer)
+    {
+        gm.ChangeState(new GoalState(gm, scorer, true));
+    }
 }

@@ -7,6 +7,7 @@ using UnityEngine;
 /// Punto central de la partida. Crea el modelo (MatchData), los equipos y la máquina de estados,
 /// y da a los estados acceso a lo que necesitan (ajustes, spawner, porterías, detector de reposo).
 /// Lanza eventos para que la UI y el sonido reaccionen sin que la lógica los conozca (Observer).
+/// Escucha siempre las dos porterías y pasa cada gol al estado actual si este es un IGoalListener.
 /// Es un singleton de escena: no usa DontDestroyOnLoad y se limpia al destruirse.
 /// </summary>
 public class GameManager : MonoBehaviour
@@ -64,6 +65,18 @@ public class GameManager : MonoBehaviour
             return;
         }
         Instance = this;
+    }
+
+    private void OnEnable()
+    {
+        homeGoal.OnGoalScored += HandleGoalTrigger;
+        awayGoal.OnGoalScored += HandleGoalTrigger;
+    }
+
+    private void OnDisable()
+    {
+        homeGoal.OnGoalScored -= HandleGoalTrigger;
+        awayGoal.OnGoalScored -= HandleGoalTrigger;
     }
 
     private void OnDestroy()
@@ -131,6 +144,12 @@ public class GameManager : MonoBehaviour
     public void NotifyMatchEnded(MatchResult result)
     {
         OnMatchEnded?.Invoke(result);
+    }
+
+    private void HandleGoalTrigger(TeamSide scorer)
+    {
+        // Only some states care about goals (kickoff, celebration and end ignore them)
+        if (stateMachine?.CurrentState is IGoalListener listener) listener.HandleGoal(scorer);
     }
 
     private void RegisterBodies()

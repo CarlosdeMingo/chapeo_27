@@ -63,7 +63,7 @@ public static class ArtSetup3D
         int rendererIndex = EnsureUniversalRenderer();
 
         // Chapas stand up facing the camera (south); their body no longer spins so the face stays visible
-        SetupPrefab(ChapaPrefabPath, PackRoot + "Prefabs/Demo_Capsule.prefab", "Capsule", ChapaBodyDiameter, Vector3.down, false, true, false);
+        SetupPrefab(ChapaPrefabPath, PackRoot + "Prefabs/Demo_Capsule.prefab", "Capsule", ChapaBodyDiameter, Vector3.down, false, true, true);
         SetupPrefab(BallPrefabPath, PackRoot + "Source File/Ball.fbx", null, BallDiameter, Vector3.right, true, false, true);
 
         EditorSceneManager.OpenScene(ScenePath);

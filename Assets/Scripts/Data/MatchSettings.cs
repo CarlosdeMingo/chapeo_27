@@ -20,8 +20,8 @@ public class MatchSettings : ScriptableObject
     [SerializeField] private int goldenGoalTurns = 5;
 
     [Header("Timing")]
-    [Tooltip("Tiempo máximo de simulación tras un disparo. Pasado este tiempo, todo se detiene.")]
-    [SerializeField] private float maxSimulationTime = 8f;
+    [Tooltip("Segundos tras un disparo hasta que juega el siguiente equipo, aunque las cosas sigan moviéndose. Si todo se para antes, el turno pasa antes.")]
+    [SerializeField] private float turnHandoverTime = 2f;
     [Tooltip("Segundos de pausa para celebrar un gol antes del saque.")]
     [SerializeField] private float goalCelebrationTime = 1.5f;
 
@@ -34,8 +34,8 @@ public class MatchSettings : ScriptableObject
     /// <summary>Turnos por equipo del gol de oro.</summary>
     public int GoldenGoalTurns => goldenGoalTurns;
 
-    /// <summary>Tiempo máximo de simulación tras un disparo, en segundos.</summary>
-    public float MaxSimulationTime => maxSimulationTime;
+    /// <summary>Segundos tras un disparo hasta pasar al siguiente turno, aunque haya cosas en movimiento.</summary>
+    public float TurnHandoverTime => turnHandoverTime;
 
     /// <summary>Duración de la celebración de un gol, en segundos.</summary>
     public float GoalCelebrationTime => goalCelebrationTime;

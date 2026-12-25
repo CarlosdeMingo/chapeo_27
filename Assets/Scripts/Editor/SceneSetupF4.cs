@@ -150,6 +150,12 @@ public static class SceneSetupF4
         TMP_Text timer = CreateText("TimerText", timerPill.transform, "15", 80f, FontStyles.Bold);
         Stretch(timer.rectTransform, 0f);
 
+        // Turns left, under each team block
+        TMP_Text homeTurns = CreateText("HomeTurnsText", screen.transform, "TURNOS 15", 56f, FontStyles.Bold);
+        Anchor(homeTurns.rectTransform, 0.03f, 0.05f, 0.30f, 0.20f);
+        TMP_Text awayTurns = CreateText("AwayTurnsText", screen.transform, "TURNOS 15", 56f, FontStyles.Bold);
+        Anchor(awayTurns.rectTransform, 0.70f, 0.05f, 0.97f, 0.20f);
+
         // Goal animation: the whole screen in the scorer's colour
         Image goalBackground = CreateImage("GoalOverlay", root, HomeColor);
         Stretch(goalBackground.rectTransform, 8f);
@@ -167,6 +173,8 @@ public static class SceneSetupF4
         so.FindProperty("scoreText").objectReferenceValue = score;
         so.FindProperty("turnText").objectReferenceValue = turn;
         so.FindProperty("timerText").objectReferenceValue = timer;
+        so.FindProperty("homeTurnsText").objectReferenceValue = homeTurns;
+        so.FindProperty("awayTurnsText").objectReferenceValue = awayTurns;
         so.FindProperty("homeHighlight").objectReferenceValue = homeHighlight;
         so.FindProperty("awayHighlight").objectReferenceValue = awayHighlight;
         so.FindProperty("goalOverlay").objectReferenceValue = goalBackground.gameObject;
@@ -344,7 +352,7 @@ public static class SceneSetupF4
         Anchor(bottomBand.rectTransform, 0f, 0f, 1f, 0.24f);
         bottomBand.sprite = null;
 
-        TMP_Text title = CreateText("TitleText", canvas, "CHAPAS", 220f, FontStyles.Bold);
+        TMP_Text title = CreateText("TitleText", canvas, "CHAPEO 27", 220f, FontStyles.Bold);
         Anchor(title.rectTransform, 0.1f, 0.8f, 0.9f, 0.98f);
         title.outlineWidth = 0.18f;
         title.outlineColor = new Color32(10, 20, 50, 255);

@@ -5,8 +5,10 @@ using UnityEngine;
 /// <summary>
 /// Turno de un equipo. No sabe si dispara una persona o la IA (patrón Strategy): solo pide un
 /// disparo y espera el ShotCommand. Si se agota el tiempo, el equipo pierde el turno.
+/// Las cosas del disparo anterior pueden seguir moviéndose; si la pelota entra en una portería
+/// ahora, el gol cuenta, y el turno que se estaba esperando no se gasta.
 /// </summary>
-public class AwaitingShotState : IState
+public class AwaitingShotState : IState, IGoalListener
 {
     private readonly GameManager gm;
     private IShotProvider provider;
@@ -53,6 +55,16 @@ public class AwaitingShotState : IState
     public void Exit()
     {
         provider.CancelTurn();
+    }
+
+    /// <summary>
+    /// Gol de una pelota que seguía rodando: el turno anterior ya se descontó y el que se espera
+    /// todavía no se ha jugado, así que no se gasta ninguno.
+    /// </summary>
+    /// <param name="scorer">Equipo que ha marcado.</param>
+    public void HandleGoal(TeamSide scorer)
+    {
+        gm.ChangeState(new GoalState(gm, scorer, true));
     }
 
     private void OnShotReady(ShotCommand shot)

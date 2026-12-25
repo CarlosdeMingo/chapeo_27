@@ -1,5 +1,5 @@
 // Descripción: HUD de la partida pintado en el videomarcador del estadio: equipos, marcador, turno,
-//              cuenta atrás y animación de gol.
+//              turnos restantes, cuenta atrás y animación de gol.
 
 using TMPro;
 using UnityEngine;
@@ -22,6 +22,9 @@ public class HUD : MonoBehaviour
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text turnText;
     [SerializeField] private TMP_Text timerText;
+    [Tooltip("Turnos que le quedan a cada equipo (incluido el que se está jugando).")]
+    [SerializeField] private TMP_Text homeTurnsText;
+    [SerializeField] private TMP_Text awayTurnsText;
 
     [Header("Turn highlight")]
     [Tooltip("Fondo que se enciende detrás del equipo que tiene el turno.")]
@@ -71,6 +74,8 @@ public class HUD : MonoBehaviour
         scoreText.text = "0 - 0";
         turnText.text = "";
         timerText.text = "";
+        homeTurnsText.text = "";
+        awayTurnsText.text = "";
         SetHighlight(null);
         goalOverlay.SetActive(false);
     }
@@ -85,6 +90,7 @@ public class HUD : MonoBehaviour
     {
         isTurnRunning = true;
         RefreshScore();
+        RefreshTurnsLeft();
         SetHighlight(side);
 
         if (gameManager.Data.IsGoldenGoal)
@@ -103,6 +109,7 @@ public class HUD : MonoBehaviour
     {
         isTurnRunning = false;
         RefreshScore();
+        RefreshTurnsLeft();
         SetHighlight(null);
 
         goalColor = TeamColor(scorer);
@@ -115,6 +122,7 @@ public class HUD : MonoBehaviour
     {
         isTurnRunning = false;
         RefreshScore();
+        RefreshTurnsLeft();
         SetHighlight(null);
         timerText.text = "";
         turnText.text = "FINAL DEL PARTIDO";
@@ -150,6 +158,16 @@ public class HUD : MonoBehaviour
     {
         MatchData data = gameManager.Data;
         scoreText.text = $"{data.HomeScore} - {data.AwayScore}";
+    }
+
+    private void RefreshTurnsLeft()
+    {
+        MatchData data = gameManager.Data;
+        Color color = data.IsGoldenGoal ? goldenGoalColor : Color.white; // golden goal turns in gold
+        homeTurnsText.text = $"TURNOS {data.GetTurnsLeft(TeamSide.Home)}";
+        awayTurnsText.text = $"TURNOS {data.GetTurnsLeft(TeamSide.Away)}";
+        homeTurnsText.color = color;
+        awayTurnsText.color = color;
     }
 
     private void SetHighlight(TeamSide? side)
