@@ -39,6 +39,10 @@ public static class ArtSetup3D
     private static readonly Vector3 CameraTarget = new Vector3(0f, 0.5f, 0f);
     private const float CameraFieldOfView = 42f;
 
+    // Stadium lights (pack coordinates, before stretching): the Demo Scene puts them on the pitch corners,
+    // right on top of the corner flags, so they stand on the far side of the frame, closer to the middle
+    private static readonly Vector3 StadiumLightPackPosition = new Vector3(1.75f, 0.069f, 1.5f);
+
     // Field (z = 0) to sky (-Z): the pack is Y-up, so its pieces are rotated -90 degrees around X
     private static readonly Quaternion PackToField = Quaternion.Euler(-90f, 0f, 0f);
 
@@ -251,9 +255,9 @@ public static class ArtSetup3D
         AddPiece(root.transform, "Out_Frame", Vector3.zero, Quaternion.identity);
         AddPiece(root.transform, "Tribune", new Vector3(0f, 0.109f, 1.533f), Quaternion.identity);
         AddPiece(root.transform, "Scoreboard", new Vector3(0.005f, 0.828f, 1.752f), Quaternion.identity);
-        AddPiece(root.transform, "Stadium_Light", new Vector3(-2.158f, 0.069f, 1.356f), Quaternion.identity);
-        GameObject rightLight = AddPiece(root.transform, "Stadium_Light", new Vector3(2.158f, 0.069f, 1.356f), Quaternion.identity);
-        if (rightLight != null) rightLight.transform.localScale = new Vector3(-1f, 1f, 1f); // mirrored copy
+        GameObject leftLight = AddPiece(root.transform, "Stadium_Light", Vector3.zero, Quaternion.identity);
+        GameObject rightLight = AddPiece(root.transform, "Stadium_Light", Vector3.zero, Quaternion.identity);
+        PlaceStadiumLights(leftLight, rightLight);
 
         root.transform.SetPositionAndRotation(Vector3.zero, PackToField);
         root.transform.localScale = Vector3.one;
@@ -303,6 +307,53 @@ public static class ArtSetup3D
         wall.transform.position = new Vector3(position.x, position.y, 0f);
         wall.transform.localScale = new Vector3(scale.x, scale.y, 1f);
         EditorUtility.SetDirty(wall.transform);
+    }
+
+    /// <summary>
+    /// Solo recoloca los dos focos del estadio (menú Chapas › Recolocar focos), sin rehacer el resto del arte.
+    /// </summary>
+    [MenuItem("Chapas/Recolocar focos")]
+    public static void RepositionStadiumLights()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            Debug.LogError("[ArtSetup3D] Sal del modo Play antes de ejecutar esta herramienta.");
+            return;
+        }
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        EditorSceneManager.OpenScene(ScenePath);
+
+        GameObject stadium = GameObject.Find(StadiumName);
+        if (stadium == null) { Debug.LogError("[ArtSetup3D] No hay estadio. Ejecuta antes Aplicar arte 3D."); return; }
+
+        GameObject left = null, right = null;
+        foreach (Transform child in stadium.transform)
+        {
+            if (child.name != "Stadium_Light") continue;
+            if (child.localPosition.x < 0f) left = child.gameObject; // keep each light on its side
+            else right = child.gameObject;
+        }
+        PlaceStadiumLights(left, right);
+
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        EditorSceneManager.SaveOpenScenes();
+        Debug.Log("[ArtSetup3D] Focos recolocados detrás de las esquinas del campo.");
+    }
+
+    /// <summary>Left light at -X, right light at +X (mirrored copy), both behind the frame.</summary>
+    private static void PlaceStadiumLights(GameObject left, GameObject right)
+    {
+        Vector3 p = StadiumLightPackPosition;
+        if (left != null)
+        {
+            left.transform.localPosition = new Vector3(-p.x, p.y, p.z);
+            left.transform.localScale = Vector3.one;
+        }
+        if (right != null)
+        {
+            right.transform.localPosition = new Vector3(p.x, p.y, p.z);
+            right.transform.localScale = new Vector3(-1f, 1f, 1f); // mirrored copy
+        }
     }
 
     /// <summary>Places the orange goals exactly on our 2D goal boxes (mouth at ±9, back at ±10.5).</summary>
