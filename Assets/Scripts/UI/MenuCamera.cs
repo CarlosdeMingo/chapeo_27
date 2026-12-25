@@ -19,7 +19,17 @@ public class MenuCamera : MonoBehaviour
 
     private void LateUpdate()
     {
-        float angle = swingAngle * Mathf.Sin(Time.time * swingSpeed) * Mathf.Deg2Rad;
+        ApplyPose(swingAngle * Mathf.Sin(Time.time * swingSpeed));
+    }
+
+    /// <summary>
+    /// Coloca la cámara girada un ángulo alrededor del estadio. La herramienta del editor la usa con
+    /// 0 grados para que la escena guardada ya se vea como al empezar.
+    /// </summary>
+    /// <param name="angleDegrees">Ángulo respecto a la vista frontal, en grados.</param>
+    public void ApplyPose(float angleDegrees)
+    {
+        float angle = angleDegrees * Mathf.Deg2Rad;
         Vector3 position = target + new Vector3(Mathf.Sin(angle) * distance, -Mathf.Cos(angle) * distance, -height);
 
         transform.position = position;

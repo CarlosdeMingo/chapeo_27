@@ -24,17 +24,29 @@ public class HumanShotProvider : MonoBehaviour, IShotProvider
     [Tooltip("Impulso que recibe la chapa con el arrastre máximo.")]
     [SerializeField] private float maxForce = 15f;
 
+    [Header("Aim line")]
+    [Tooltip("Color de la línea con poca fuerza.")]
+    [SerializeField] private Color weakColor = new Color(0.35f, 1f, 0.45f);
+    [Tooltip("Color de la línea a media fuerza.")]
+    [SerializeField] private Color mediumColor = new Color(1f, 0.85f, 0.2f);
+    [Tooltip("Color de la línea con la fuerza máxima.")]
+    [SerializeField] private Color strongColor = new Color(1f, 0.25f, 0.2f);
+    [Tooltip("Grosor de la línea con poca fuerza y con la máxima, multiplicando el grosor del LineRenderer.")]
+    [SerializeField] private Vector2 widthRange = new Vector2(0.7f, 1.6f);
+
     private LineRenderer aimLine;
     private List<Chapa> team;
     private Action<ShotCommand> onShotReady;
     private Chapa selected;
     private bool isActive;
+    private float baseWidth;
 
     private void Awake()
     {
         aimLine = GetComponent<LineRenderer>();
         aimLine.positionCount = 2;
         aimLine.enabled = false;
+        baseWidth = aimLine.widthMultiplier;
 
         if (cam == null) cam = Camera.main;
     }
@@ -133,6 +145,15 @@ public class HumanShotProvider : MonoBehaviour, IShotProvider
         Vector2 start = selected.transform.position;
         aimLine.SetPosition(0, start);
         aimLine.SetPosition(1, start + pull); // shows where the chapa will go
+
+        // The line shows the power: green and thin when weak, red and thick at full power
+        float power = pull.magnitude / maxDragDistance;
+        Color color = power < 0.5f
+            ? Color.Lerp(weakColor, mediumColor, power * 2f)
+            : Color.Lerp(mediumColor, strongColor, (power - 0.5f) * 2f);
+        aimLine.startColor = new Color(color.r, color.g, color.b, 0.95f);
+        aimLine.endColor = new Color(color.r, color.g, color.b, 0.45f);
+        aimLine.widthMultiplier = baseWidth * Mathf.Lerp(widthRange.x, widthRange.y, power);
     }
 
     private void ClearSelection()

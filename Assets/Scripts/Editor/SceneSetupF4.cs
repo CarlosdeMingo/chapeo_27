@@ -1,6 +1,7 @@
 // Descripción: herramienta de editor que monta la interfaz de la F4: en la escena Game, el HUD como
 //              videomarcador dentro de la pantalla del estadio (Canvas en el mundo), la pantalla final y la
-//              pausa (Canvas superpuesto); y la escena MainMenu con el estadio de fondo y las escenas en la build.
+//              pausa (Canvas superpuesto); y la escena MainMenu con el estadio de fondo, el logo en el
+//              videomarcador y las escenas en la build.
 
 using TMPro;
 using UnityEditor;
@@ -96,23 +97,7 @@ public static class SceneSetupF4
     {
         // Size and place the canvas over the blue screen of the scoreboard model.
         // The scoreboard faces the camera (south, -Y) and "up" on screen is the sky (-Z).
-        Bounds b = GetMeshBounds(scoreboard);
-        float width = b.size.x * ScreenWidthFraction;
-        float height = b.size.z * ScreenHeightFraction;
-        Vector3 center = new Vector3(b.center.x, b.min.y - ScreenFrontOffset, b.center.z + ScreenCenterOffset * b.size.z);
-
-        GameObject canvasGo = new GameObject("ScoreboardHUD", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-        Canvas canvas = canvasGo.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.WorldSpace;
-        canvas.worldCamera = Camera.main;
-        canvasGo.GetComponent<CanvasScaler>().dynamicPixelsPerUnit = 4f;
-
-        RectTransform rect = canvasGo.GetComponent<RectTransform>();
-        rect.sizeDelta = new Vector2(CanvasWidth, CanvasWidth * height / width);
-        rect.position = center;
-        rect.rotation = Quaternion.LookRotation(Vector3.up, Vector3.back); // faces the camera, text reads left to right
-        rect.localScale = Vector3.one * (width / CanvasWidth);
-
+        GameObject canvasGo = CreateScoreboardCanvas("ScoreboardHUD", scoreboard);
         HUD hud = canvasGo.AddComponent<HUD>();
         Transform root = canvasGo.transform;
 
@@ -184,6 +169,31 @@ public static class SceneSetupF4
         so.ApplyModifiedProperties();
 
         goalBackground.gameObject.SetActive(false); // only shown while a goal is celebrated
+    }
+
+    /// <summary>
+    /// Creates a world-space canvas over the blue screen of the stadium scoreboard (shared by the
+    /// match HUD and the menu logo). The scoreboard faces the camera (south, -Y) and "up" on screen is the sky (-Z).
+    /// </summary>
+    private static GameObject CreateScoreboardCanvas(string name, GameObject scoreboard)
+    {
+        Bounds b = GetMeshBounds(scoreboard);
+        float width = b.size.x * ScreenWidthFraction;
+        float height = b.size.z * ScreenHeightFraction;
+        Vector3 center = new Vector3(b.center.x, b.min.y - ScreenFrontOffset, b.center.z + ScreenCenterOffset * b.size.z);
+
+        GameObject canvasGo = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+        Canvas canvas = canvasGo.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.WorldSpace;
+        canvas.worldCamera = Camera.main;
+        canvasGo.GetComponent<CanvasScaler>().dynamicPixelsPerUnit = 4f;
+
+        RectTransform rect = canvasGo.GetComponent<RectTransform>();
+        rect.sizeDelta = new Vector2(CanvasWidth, CanvasWidth * height / width);
+        rect.position = center;
+        rect.rotation = Quaternion.LookRotation(Vector3.up, Vector3.back); // faces the camera, text reads left to right
+        rect.localScale = Vector3.one * (width / CanvasWidth);
+        return canvasGo;
     }
 
     // ---------- End panel (screen overlay) ----------
@@ -314,7 +324,12 @@ public static class SceneSetupF4
             SceneManager.MoveGameObjectToScene(copy, menu);
             if (objectName == "Main Camera") camera = copy;
         }
-        if (camera != null) camera.AddComponent<MenuCamera>();
+        if (camera != null)
+        {
+            MatchCamera matchCamera = camera.GetComponent<MatchCamera>();
+            if (matchCamera != null) Object.DestroyImmediate(matchCamera); // the menu has no match to follow
+            camera.AddComponent<MenuCamera>().ApplyPose(0f); // saved already framed like at the start
+        }
 
         SceneManager.SetActiveScene(menu);
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
@@ -327,6 +342,11 @@ public static class SceneSetupF4
 
         CreateEventSystem(); // the Game scene is also open, so do not reuse its EventSystem
         BuildMainMenuUi();
+
+        GameObject menuStadium = FindRootObject(menu, "Stadium3D");
+        Transform menuScoreboard = menuStadium != null ? menuStadium.transform.Find("Scoreboard") : null;
+        if (menuScoreboard != null) BuildMenuLogo(menuScoreboard.gameObject, menu, camera != null ? camera.GetComponent<Camera>() : null);
+        else Debug.LogWarning("[SceneSetupF4] No se encuentra el marcador del estadio en MainMenu: no se pone el logo.");
 
         EditorSceneManager.SaveScene(menu, MainMenuScenePath);
         EditorSceneManager.CloseScene(game, true);
@@ -344,22 +364,10 @@ public static class SceneSetupF4
         Transform canvas = CreateOverlayCanvas("UI");
         MainMenu mainMenu = canvas.gameObject.AddComponent<MainMenu>();
 
-        // Soft dark band at the top for the title and at the bottom for the buttons
-        Image topBand = CreateImage("TopBand", canvas, new Color(0f, 0.02f, 0.08f, 0.55f));
-        Anchor(topBand.rectTransform, 0f, 0.72f, 1f, 1f);
-        topBand.sprite = null;
+        // The title now lives on the stadium scoreboard (BuildMenuLogo); here only a soft band behind the buttons
         Image bottomBand = CreateImage("BottomBand", canvas, new Color(0f, 0.02f, 0.08f, 0.55f));
         Anchor(bottomBand.rectTransform, 0f, 0f, 1f, 0.24f);
         bottomBand.sprite = null;
-
-        TMP_Text title = CreateText("TitleText", canvas, "CHAPEO 27", 220f, FontStyles.Bold);
-        Anchor(title.rectTransform, 0.1f, 0.8f, 0.9f, 0.98f);
-        title.outlineWidth = 0.18f;
-        title.outlineColor = new Color32(10, 20, 50, 255);
-
-        TMP_Text subtitle = CreateText("SubtitleText", canvas, "FÚTBOL DE CHAPAS", 56f, FontStyles.Bold);
-        subtitle.color = ButtonColor;
-        Anchor(subtitle.rectTransform, 0.1f, 0.73f, 0.9f, 0.8f);
 
         Button play = CreateButton("PlayButton", canvas, "Jugar", ButtonColor);
         Anchor(play.GetComponent<RectTransform>(), 0.3f, 0.07f, 0.49f, 0.17f);
@@ -373,6 +381,83 @@ public static class SceneSetupF4
         credits.color = new Color(1f, 1f, 1f, 0.5f);
         credits.alignment = TextAlignmentOptions.Right;
         Anchor(credits.rectTransform, 0.55f, 0.005f, 0.99f, 0.045f);
+    }
+
+    /// <summary>
+    /// Logo of the game on the stadium scoreboard of the menu: "CHAPEO" with a gold gradient and an
+    /// orange outline, the "27" on a bottle cap (a "chapa") and the subtitle underneath.
+    /// </summary>
+    private static void BuildMenuLogo(GameObject scoreboard, Scene menu, Camera menuCamera)
+    {
+        GameObject canvasGo = CreateScoreboardCanvas("ScoreboardLogo", scoreboard);
+        canvasGo.GetComponent<Canvas>().worldCamera = menuCamera; // not Camera.main: the Game scene is also open
+        SceneManager.MoveGameObjectToScene(canvasGo, menu);
+        Transform root = canvasGo.transform;
+        MenuLogo logo = canvasGo.AddComponent<MenuLogo>();
+
+        // Same screen style as the match scoreboard
+        Image glow = CreateImage("Glow", root, ScreenGlow);
+        Stretch(glow.rectTransform, 0f);
+        Image screen = CreateImage("Screen", root, ScreenColor);
+        Stretch(screen.rectTransform, 8f);
+        screen.gameObject.AddComponent<RectMask2D>(); // the light beams must not leave the screen
+
+        // Two soft beams of light, like the floodlights crossing the screen
+        Image beamLeft = CreateImage("BeamLeft", screen.transform, new Color(0.35f, 0.7f, 1f, 0.07f));
+        beamLeft.sprite = null;
+        Place(beamLeft.rectTransform, new Vector2(-230f, 0f), new Vector2(140f, 900f));
+        beamLeft.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -28f);
+        Image beamRight = CreateImage("BeamRight", screen.transform, new Color(0.35f, 0.7f, 1f, 0.07f));
+        beamRight.sprite = null;
+        Place(beamRight.rectTransform, new Vector2(120f, 0f), new Vector2(90f, 900f));
+        beamRight.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -28f);
+
+        // "CHAPEO": a dark shadow behind, then the title with a white-to-gold gradient and an orange outline
+        TMP_Text shadow = CreateText("TitleShadow", screen.transform, "CHAPEO", 230f, FontStyles.Bold | FontStyles.Italic);
+        Anchor(shadow.rectTransform, 0.03f, 0.34f, 0.66f, 0.9f);
+        shadow.rectTransform.anchoredPosition = new Vector2(8f, -10f);
+        shadow.color = new Color(0f, 0f, 0f, 0.55f);
+
+        TMP_Text title = CreateText("TitleText", screen.transform, "CHAPEO", 230f, FontStyles.Bold | FontStyles.Italic);
+        Anchor(title.rectTransform, 0.03f, 0.34f, 0.66f, 0.9f);
+        title.enableVertexGradient = true;
+        title.colorGradient = new VertexGradient(Color.white, Color.white, new Color(1f, 0.78f, 0.25f), new Color(1f, 0.78f, 0.25f));
+        title.outlineWidth = 0.22f;
+        title.outlineColor = new Color32(214, 84, 24, 255);
+
+        // The "27" on a bottle cap: white rim, orange cap, darker centre
+        Sprite circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+        Image cap = CreateImage("Cap", screen.transform, Color.white);
+        cap.sprite = circle;
+        cap.type = Image.Type.Simple;
+        Place(cap.rectTransform, new Vector2(345f, 55f), new Vector2(250f, 250f));
+        cap.rectTransform.anchorMin = cap.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        cap.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -12f);
+        Image capOrange = CreateImage("CapColor", cap.transform, ButtonColor);
+        capOrange.sprite = circle;
+        capOrange.type = Image.Type.Simple;
+        Stretch(capOrange.rectTransform, 14f);
+        Image capInner = CreateImage("CapInner", capOrange.transform, new Color(0.8f, 0.3f, 0.08f));
+        capInner.sprite = circle;
+        capInner.type = Image.Type.Simple;
+        Stretch(capInner.rectTransform, 22f);
+        TMP_Text number = CreateText("Number", capInner.transform, "27", 150f, FontStyles.Bold);
+        Stretch(number.rectTransform, 6f);
+        number.outlineWidth = 0.15f;
+        number.outlineColor = new Color32(90, 30, 5, 255);
+
+        // Subtitle with wide letter spacing, between two thin lines
+        TMP_Text subtitle = CreateText("SubtitleText", screen.transform, "FÚTBOL DE CHAPAS", 64f, FontStyles.Bold);
+        Anchor(subtitle.rectTransform, 0.12f, 0.1f, 0.88f, 0.28f);
+        subtitle.characterSpacing = 18f;
+        subtitle.color = new Color(0.55f, 0.82f, 1f);
+        Anchor(CreateImage("LineLeft", screen.transform, ScreenGlow).rectTransform, 0.03f, 0.185f, 0.11f, 0.195f);
+        Anchor(CreateImage("LineRight", screen.transform, ScreenGlow).rectTransform, 0.89f, 0.185f, 0.97f, 0.195f);
+
+        SerializedObject so = new SerializedObject(logo);
+        so.FindProperty("cap").objectReferenceValue = cap.rectTransform;
+        so.FindProperty("glow").objectReferenceValue = glow;
+        so.ApplyModifiedProperties();
     }
 
     private static void PlaceDecoration(string prefabPath, Scene scene, Vector2 position)
@@ -460,11 +545,8 @@ public static class SceneSetupF4
         Image image = CreateImage(name, parent, color);
         image.raycastTarget = true; // the button must receive clicks
         Button button = image.gameObject.AddComponent<Button>();
-
-        ColorBlock colors = button.colors;
-        colors.highlightedColor = new Color(1.1f, 1.1f, 1.1f);
-        colors.pressedColor = new Color(0.8f, 0.8f, 0.8f);
-        button.colors = colors;
+        button.transition = Selectable.Transition.None; // the hover effect animates scale and colour instead
+        image.gameObject.AddComponent<ButtonHoverEffect>();
 
         TMP_Text text = CreateText("Label", image.transform, label, 56f, FontStyles.Bold);
         Stretch(text.rectTransform, 6f);

@@ -67,7 +67,7 @@ public static class StadiumLightsF8
 
         SerializedObject so = new SerializedObject(pipeline);
         so.FindProperty("m_AdditionalLightShadowsSupported").boolValue = true;
-        so.FindProperty("m_AdditionalLightsShadowmapResolution").intValue = 2048;
+        so.FindProperty("m_AdditionalLightsShadowmapResolution").intValue = 4096; // two 2048 shadow maps fit
         so.ApplyModifiedProperties();
         EditorUtility.SetDirty(pipeline);
     }

@@ -1,5 +1,6 @@
-// Descripción: la pelota. Solo se mueve por colisiones; expone si se mueve y cómo recolocarla.
+// Descripción: la pelota. Solo se mueve por colisiones; expone si se mueve, cómo recolocarla y avisa de los golpes fuertes.
 
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -11,6 +12,8 @@ public class Ball : MonoBehaviour
 {
     [Tooltip("Por debajo de esta velocidad (unidades/s) se considera que la pelota está parada.")]
     [SerializeField] private float stopSpeed = 0.05f;
+    [Tooltip("A partir de esta velocidad de choque se avisa de un golpe fuerte (para efectos como el temblor de cámara).")]
+    [SerializeField] private float hardHitSpeed = 8f;
 
     private Rigidbody2D rb;
 
@@ -20,9 +23,18 @@ public class Ball : MonoBehaviour
     /// <summary>Indica si la pelota todavía se está moviendo.</summary>
     public bool IsMoving => rb.linearVelocity.sqrMagnitude > stopSpeed * stopSpeed;
 
+    /// <summary>Se lanza cuando la pelota choca fuerte. El parámetro es la velocidad del choque.</summary>
+    public event Action<float> OnHardHit;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        float speed = collision.relativeVelocity.magnitude;
+        if (speed >= hardHitSpeed) OnHardHit?.Invoke(speed);
     }
 
     /// <summary>
