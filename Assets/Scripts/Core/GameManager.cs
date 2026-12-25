@@ -1,0 +1,143 @@
+// Descripción: patrón Singleton (de escena). Crea la StateMachine de la partida y expone su contexto a los estados.
+
+using System;
+using UnityEngine;
+
+/// <summary>
+/// Punto central de la partida. Crea el modelo (MatchData), los equipos y la máquina de estados,
+/// y da a los estados acceso a lo que necesitan (ajustes, spawner, porterías, detector de reposo).
+/// Lanza eventos para que la UI y el sonido reaccionen sin que la lógica los conozca (Observer).
+/// Es un singleton de escena: no usa DontDestroyOnLoad y se limpia al destruirse.
+/// </summary>
+public class GameManager : MonoBehaviour
+{
+    [Header("Settings")]
+    [SerializeField] private MatchSettings settings;
+    [SerializeField] private TeamSide firstKickoff = TeamSide.Home;
+
+    [Header("Scene references")]
+    [SerializeField] private TeamSpawner spawner;
+    [SerializeField] private RestDetector restDetector;
+    [Tooltip("Portería que defiende Home (izquierda).")]
+    [SerializeField] private Goal homeGoal;
+    [Tooltip("Portería que defiende Away (derecha).")]
+    [SerializeField] private Goal awayGoal;
+    [SerializeField] private HumanShotProvider humanShotProvider;
+
+    private StateMachine stateMachine;
+
+    /// <summary>Instancia única de la escena actual.</summary>
+    public static GameManager Instance { get; private set; }
+
+    /// <summary>Modelo de la partida: marcador, turnos y gol de oro.</summary>
+    public MatchData Data { get; private set; }
+
+    /// <summary>Ajustes de la partida.</summary>
+    public MatchSettings Settings => settings;
+
+    /// <summary>Fábrica y recolocación de los equipos.</summary>
+    public TeamSpawner Spawner => spawner;
+
+    /// <summary>Detector de reposo de chapas y pelota.</summary>
+    public RestDetector RestDetector => restDetector;
+
+    /// <summary>Portería que defiende Home.</summary>
+    public Goal HomeGoal => homeGoal;
+
+    /// <summary>Portería que defiende Away.</summary>
+    public Goal AwayGoal => awayGoal;
+
+    /// <summary>Se lanza al marcar. El parámetro es el equipo que ha marcado.</summary>
+    public event Action<TeamSide> OnGoalScored;
+
+    /// <summary>Se lanza cuando empieza el turno de un equipo.</summary>
+    public event Action<TeamSide> OnTurnChanged;
+
+    /// <summary>Se lanza al terminar la partida, con su resultado.</summary>
+    public event Action<MatchResult> OnMatchEnded;
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject); // only one GameManager per scene
+            return;
+        }
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null; // clean up so a scene reload starts fresh
+    }
+
+    private void Start()
+    {
+        Data = new MatchData(settings.TurnsPerTeam, settings.GoldenGoalTurns, firstKickoff);
+        spawner.SpawnTeams();
+        RegisterBodies();
+
+        stateMachine = new StateMachine();
+        ChangeState(new KickoffState(this));
+    }
+
+    private void Update()
+    {
+        stateMachine?.Tick();
+    }
+
+    /// <summary>
+    /// Cambia el estado de la partida.
+    /// </summary>
+    /// <param name="newState">Estado al que se pasa.</param>
+    public void ChangeState(IState newState)
+    {
+        stateMachine.ChangeState(newState);
+    }
+
+    /// <summary>
+    /// Devuelve quién dispara por un equipo (patrón Strategy). De momento siempre el jugador humano
+    /// (2 jugadores en el mismo ordenador); en la F7 un equipo podrá usar la IA.
+    /// </summary>
+    /// <param name="side">Equipo que tiene el turno.</param>
+    /// <returns>Proveedor de disparos de ese equipo.</returns>
+    public IShotProvider GetShotProvider(TeamSide side)
+    {
+        return humanShotProvider;
+    }
+
+    /// <summary>
+    /// Avisa a quien escuche de que ha habido un gol.
+    /// </summary>
+    /// <param name="scorer">Equipo que ha marcado.</param>
+    public void NotifyGoal(TeamSide scorer)
+    {
+        OnGoalScored?.Invoke(scorer);
+    }
+
+    /// <summary>
+    /// Avisa a quien escuche de que empieza el turno de un equipo.
+    /// </summary>
+    /// <param name="side">Equipo que tiene el turno.</param>
+    public void NotifyTurnChanged(TeamSide side)
+    {
+        OnTurnChanged?.Invoke(side);
+    }
+
+    /// <summary>
+    /// Avisa a quien escuche de que la partida ha terminado.
+    /// </summary>
+    /// <param name="result">Resultado final.</param>
+    public void NotifyMatchEnded(MatchResult result)
+    {
+        OnMatchEnded?.Invoke(result);
+    }
+
+    private void RegisterBodies()
+    {
+        restDetector.Clear();
+        foreach (Chapa chapa in spawner.GetTeam(TeamSide.Home)) restDetector.Register(chapa.Body);
+        foreach (Chapa chapa in spawner.GetTeam(TeamSide.Away)) restDetector.Register(chapa.Body);
+        restDetector.Register(spawner.Ball.Body);
+    }
+}

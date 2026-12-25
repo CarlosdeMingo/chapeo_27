@@ -1,4 +1,3 @@
-// Asignatura: Programación — Proyecto final (juego de chapas)
 // Descripción: herramienta de editor que aplica el arte 3D (pack Football Essentials 3D): estadio, porterías,
 //              pelota, chapas, cámara en perspectiva y luz. No toca la lógica: los modelos son solo decoración
 //              encima de la física 2D (plano z = 0, el "cielo" es -Z).
