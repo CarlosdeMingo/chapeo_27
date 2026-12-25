@@ -1,6 +1,6 @@
-// Descripción: herramienta de editor que monta la interfaz de la F4 en la escena Game: el HUD como
-//              videomarcador dentro de la pantalla del estadio (Canvas en el mundo) y la pantalla final
-//              con "Jugar otra vez" (Canvas superpuesto).
+// Descripción: herramienta de editor que monta la interfaz de la F4: en la escena Game, el HUD como
+//              videomarcador dentro de la pantalla del estadio (Canvas en el mundo), la pantalla final y la
+//              pausa (Canvas superpuesto); y la escena MainMenu con el estadio de fondo y las escenas en la build.
 
 using TMPro;
 using UnityEditor;
@@ -9,6 +9,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -19,6 +20,10 @@ using UnityEngine.UI;
 public static class SceneSetupF4
 {
     private const string GameScenePath = "Assets/Scenes/Game.unity";
+    private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
+    private const string HomePrefabPath = "Assets/Prefabs/Chapa.prefab";
+    private const string AwayPrefabPath = "Assets/Prefabs/Chapa_Away.prefab";
+    private const string BallPrefabPath = "Assets/Prefabs/Ball.prefab";
     private const string TmpSettingsPath = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
     private const string ScoreboardPath = "Stadium3D/Scoreboard";
 
@@ -37,6 +42,7 @@ public static class SceneSetupF4
     private static readonly Color SoftWhite = new Color(1f, 1f, 1f, 0.12f);
     private static readonly Color OverlayColor = new Color(0f, 0.02f, 0.08f, 0.65f);
     private static readonly Color ButtonColor = new Color(0.95f, 0.45f, 0.15f); // orange, like the pack's goals
+    private static readonly Color SecondaryButtonColor = new Color(0.16f, 0.3f, 0.55f);
 
     /// <summary>
     /// Crea el videomarcador y la pantalla final, y asigna todas las referencias.
@@ -65,10 +71,11 @@ public static class SceneSetupF4
         BuildScoreboardHud(scoreboard, gm);
         Transform overlay = CreateOverlayCanvas("UI");
         BuildEndPanel(overlay, gm);
+        BuildPauseMenu(overlay, gm);
 
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();
-        Debug.Log("[SceneSetupF4] UI de partida montada: videomarcador en el estadio y pantalla final.");
+        Debug.Log("[SceneSetupF4] UI de partida montada: videomarcador en el estadio, pantalla final y pausa.");
     }
 
     // ---------- TextMeshPro ----------
@@ -198,9 +205,13 @@ public static class SceneSetupF4
         TMP_Text score = CreateText("ScoreText", box.transform, "HOME 0 - 0 AWAY", 64f, FontStyles.Normal);
         Anchor(score.rectTransform, 0.05f, 0.38f, 0.95f, 0.54f);
 
-        Button playAgain = CreateButton("PlayAgainButton", box.transform, "Jugar otra vez");
-        Anchor(playAgain.GetComponent<RectTransform>(), 0.27f, 0.09f, 0.73f, 0.28f);
+        Button playAgain = CreateButton("PlayAgainButton", box.transform, "Jugar otra vez", ButtonColor);
+        Anchor(playAgain.GetComponent<RectTransform>(), 0.06f, 0.09f, 0.56f, 0.28f);
         UnityEventTools.AddPersistentListener(playAgain.onClick, endPanel.PlayAgain);
+
+        Button menu = CreateButton("MenuButton", box.transform, "Menú", SecondaryButtonColor);
+        Anchor(menu.GetComponent<RectTransform>(), 0.6f, 0.09f, 0.94f, 0.28f);
+        UnityEventTools.AddPersistentListener(menu.onClick, endPanel.GoToMenu);
 
         SerializedObject so = new SerializedObject(endPanel);
         so.FindProperty("gameManager").objectReferenceValue = gm;
@@ -210,6 +221,167 @@ public static class SceneSetupF4
         so.ApplyModifiedProperties();
 
         panel.gameObject.SetActive(false); // hidden until the match ends
+    }
+
+    // ---------- Pause menu (screen overlay) ----------
+
+    private static void BuildPauseMenu(Transform canvas, GameManager gm)
+    {
+        // Small hint so the players know the pause exists
+        TMP_Text hint = CreateText("PauseHint", canvas, "Esc  ·  Pausa", 30f, FontStyles.Bold);
+        hint.color = new Color(1f, 1f, 1f, 0.55f);
+        hint.alignment = TextAlignmentOptions.Left;
+        hint.rectTransform.anchorMin = new Vector2(0f, 0f);
+        hint.rectTransform.anchorMax = new Vector2(0f, 0f);
+        hint.rectTransform.pivot = new Vector2(0f, 0f);
+        hint.rectTransform.anchoredPosition = new Vector2(30f, 20f);
+        hint.rectTransform.sizeDelta = new Vector2(300f, 50f);
+
+        GameObject pauseGo = CreateRect("PauseMenu", canvas);
+        Stretch(pauseGo.GetComponent<RectTransform>(), 0f);
+        PauseMenu pause = pauseGo.AddComponent<PauseMenu>();
+
+        Image panel = CreateImage("Panel", pauseGo.transform, OverlayColor);
+        panel.raycastTarget = true; // blocks clicks to anything behind while paused
+        Stretch(panel.rectTransform, 0f);
+
+        Image glow = CreateImage("Glow", panel.transform, ScreenGlow);
+        Place(glow.rectTransform, Vector2.zero, new Vector2(640f, 660f));
+        Image box = CreateImage("Box", glow.transform, ScreenColor);
+        Stretch(box.rectTransform, 8f);
+
+        TMP_Text title = CreateText("TitleText", box.transform, "PAUSA", 110f, FontStyles.Bold);
+        Anchor(title.rectTransform, 0.05f, 0.76f, 0.95f, 0.95f);
+
+        Button resume = CreateButton("ResumeButton", box.transform, "Continuar", ButtonColor);
+        Anchor(resume.GetComponent<RectTransform>(), 0.14f, 0.52f, 0.86f, 0.68f);
+        UnityEventTools.AddPersistentListener(resume.onClick, pause.Resume);
+
+        Button restart = CreateButton("RestartButton", box.transform, "Reiniciar", SecondaryButtonColor);
+        Anchor(restart.GetComponent<RectTransform>(), 0.14f, 0.31f, 0.86f, 0.47f);
+        UnityEventTools.AddPersistentListener(restart.onClick, pause.Restart);
+
+        Button menu = CreateButton("MenuButton", box.transform, "Menú", SecondaryButtonColor);
+        Anchor(menu.GetComponent<RectTransform>(), 0.14f, 0.1f, 0.86f, 0.26f);
+        UnityEventTools.AddPersistentListener(menu.onClick, pause.GoToMenu);
+
+        SerializedObject so = new SerializedObject(pause);
+        so.FindProperty("gameManager").objectReferenceValue = gm;
+        so.FindProperty("panelRoot").objectReferenceValue = panel.gameObject;
+        so.ApplyModifiedProperties();
+
+        panel.gameObject.SetActive(false); // hidden until Esc is pressed
+    }
+
+    // ---------- Main menu scene ----------
+
+    /// <summary>
+    /// Crea la escena MainMenu con una copia del estadio de la escena Game de fondo, una cámara que se
+    /// balancea, el título y los botones Jugar y Salir. Pone MainMenu y Game en la build, en ese orden.
+    /// </summary>
+    [MenuItem("Chapas/Montar menú principal (F4)")]
+    public static void SetupMainMenu()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            Debug.LogError("[SceneSetupF4] Sal del modo Play antes de ejecutar esta herramienta.");
+            return;
+        }
+        if (!EnsureTmpEssentials()) return;
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+        Scene game = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
+        Scene menu = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+
+        // Background: copies of the stadium objects of the Game scene
+        string[] backgroundObjects = { "Main Camera", "Sun", "Stadium3D", "Goals3D", "Flags3D" };
+        GameObject camera = null;
+        foreach (string objectName in backgroundObjects)
+        {
+            GameObject source = FindRootObject(game, objectName);
+            if (source == null) { Debug.LogWarning($"[SceneSetupF4] No se encuentra {objectName} en Game."); continue; }
+
+            GameObject copy = Object.Instantiate(source);
+            copy.name = objectName;
+            SceneManager.MoveGameObjectToScene(copy, menu);
+            if (objectName == "Main Camera") camera = copy;
+        }
+        if (camera != null) camera.AddComponent<MenuCamera>();
+
+        SceneManager.SetActiveScene(menu);
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+        RenderSettings.ambientLight = new Color(0.62f, 0.64f, 0.7f);
+
+        // A few players and the ball, just for decoration (no GameManager: nothing moves them)
+        PlaceDecoration(HomePrefabPath, menu, new Vector2(-1.6f, -0.4f));
+        PlaceDecoration(AwayPrefabPath, menu, new Vector2(1.6f, -0.4f));
+        PlaceDecoration(BallPrefabPath, menu, new Vector2(0f, -1.2f));
+
+        CreateEventSystem(); // the Game scene is also open, so do not reuse its EventSystem
+        BuildMainMenuUi();
+
+        EditorSceneManager.SaveScene(menu, MainMenuScenePath);
+        EditorSceneManager.CloseScene(game, true);
+
+        EditorBuildSettings.scenes = new[]
+        {
+            new EditorBuildSettingsScene(MainMenuScenePath, true), // first scene of the build
+            new EditorBuildSettingsScene(GameScenePath, true)
+        };
+        Debug.Log("[SceneSetupF4] Escena MainMenu creada y escenas en la build: MainMenu (0), Game (1).");
+    }
+
+    private static void BuildMainMenuUi()
+    {
+        Transform canvas = CreateOverlayCanvas("UI");
+        MainMenu mainMenu = canvas.gameObject.AddComponent<MainMenu>();
+
+        // Soft dark band at the top for the title and at the bottom for the buttons
+        Image topBand = CreateImage("TopBand", canvas, new Color(0f, 0.02f, 0.08f, 0.55f));
+        Anchor(topBand.rectTransform, 0f, 0.72f, 1f, 1f);
+        topBand.sprite = null;
+        Image bottomBand = CreateImage("BottomBand", canvas, new Color(0f, 0.02f, 0.08f, 0.55f));
+        Anchor(bottomBand.rectTransform, 0f, 0f, 1f, 0.24f);
+        bottomBand.sprite = null;
+
+        TMP_Text title = CreateText("TitleText", canvas, "CHAPAS", 220f, FontStyles.Bold);
+        Anchor(title.rectTransform, 0.1f, 0.8f, 0.9f, 0.98f);
+        title.outlineWidth = 0.18f;
+        title.outlineColor = new Color32(10, 20, 50, 255);
+
+        TMP_Text subtitle = CreateText("SubtitleText", canvas, "FÚTBOL DE CHAPAS", 56f, FontStyles.Bold);
+        subtitle.color = ButtonColor;
+        Anchor(subtitle.rectTransform, 0.1f, 0.73f, 0.9f, 0.8f);
+
+        Button play = CreateButton("PlayButton", canvas, "Jugar", ButtonColor);
+        Anchor(play.GetComponent<RectTransform>(), 0.3f, 0.07f, 0.49f, 0.17f);
+        UnityEventTools.AddPersistentListener(play.onClick, mainMenu.PlayGame);
+
+        Button quit = CreateButton("QuitButton", canvas, "Salir", SecondaryButtonColor);
+        Anchor(quit.GetComponent<RectTransform>(), 0.51f, 0.07f, 0.7f, 0.17f);
+        UnityEventTools.AddPersistentListener(quit.onClick, mainMenu.QuitGame);
+
+        TMP_Text credits = CreateText("CreditsText", canvas, "Arte 3D: Football Essentials 3D (Lightning Poly)", 24f, FontStyles.Normal);
+        credits.color = new Color(1f, 1f, 1f, 0.5f);
+        credits.alignment = TextAlignmentOptions.Right;
+        Anchor(credits.rectTransform, 0.55f, 0.005f, 0.99f, 0.045f);
+    }
+
+    private static void PlaceDecoration(string prefabPath, Scene scene, Vector2 position)
+    {
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        if (prefab == null) return;
+        GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+        instance.transform.position = new Vector3(position.x, position.y, 0f);
+    }
+
+    private static GameObject FindRootObject(Scene scene, string name)
+    {
+        foreach (GameObject root in scene.GetRootGameObjects())
+        {
+            if (root.name == name) return root;
+        }
+        return null;
     }
 
     // ---------- UI helpers ----------
@@ -230,6 +402,11 @@ public static class SceneSetupF4
     private static void EnsureEventSystem()
     {
         if (Object.FindAnyObjectByType<EventSystem>() != null) return;
+        CreateEventSystem();
+    }
+
+    private static void CreateEventSystem()
+    {
         GameObject go = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
         go.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
     }
@@ -270,9 +447,9 @@ public static class SceneSetupF4
         return tmp;
     }
 
-    private static Button CreateButton(string name, Transform parent, string label)
+    private static Button CreateButton(string name, Transform parent, string label, Color color)
     {
-        Image image = CreateImage(name, parent, ButtonColor);
+        Image image = CreateImage(name, parent, color);
         image.raycastTarget = true; // the button must receive clicks
         Button button = image.gameObject.AddComponent<Button>();
 

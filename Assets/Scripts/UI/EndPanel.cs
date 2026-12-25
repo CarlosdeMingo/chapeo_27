@@ -1,8 +1,7 @@
-// Descripción: pantalla final de la partida: resultado, marcador y botón de jugar otra vez.
+// Descripción: pantalla final de la partida: resultado, marcador y botones de jugar otra vez y volver al menú.
 
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Pantalla final (patrón Observer): está oculta y se muestra cuando el GameManager lanza
@@ -39,12 +38,19 @@ public class EndPanel : MonoBehaviour
     }
 
     /// <summary>
-    /// Reinicia la partida recargando la escena actual. Lo llama el botón "Jugar otra vez".
+    /// Reinicia la partida recargando la escena. Lo llama el botón "Jugar otra vez".
     /// </summary>
     public void PlayAgain()
     {
-        Time.timeScale = 1f; // never reload with the game paused
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneLoader.ReloadCurrent();
+    }
+
+    /// <summary>
+    /// Vuelve al menú principal. Lo llama el botón "Menú".
+    /// </summary>
+    public void GoToMenu()
+    {
+        SceneLoader.LoadMainMenu();
     }
 
     private void HandleMatchEnded(MatchResult result)

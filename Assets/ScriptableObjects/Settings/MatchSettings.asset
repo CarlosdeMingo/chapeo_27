@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1964bb3bec6c4ad4ab4325564b97c9fb, type: 3}
   m_Name: MatchSettings
   m_EditorClassIdentifier: Assembly-CSharp::MatchSettings
-  turnsPerTeam: 15
+  turnsPerTeam: 12
   turnTimeLimit: 15
-  goldenGoalTurns: 5
+  goldenGoalTurns: 4
   maxSimulationTime: 8
   goalCelebrationTime: 1.5

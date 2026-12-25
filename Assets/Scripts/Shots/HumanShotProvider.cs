@@ -64,6 +64,7 @@ public class HumanShotProvider : MonoBehaviour, IShotProvider
     private void Update()
     {
         if (!isActive) return;
+        if (Time.timeScale == 0f) return; // paused: the clicks are for the pause menu
 
         Mouse mouse = Mouse.current;
         if (mouse == null) return; // no mouse connected
