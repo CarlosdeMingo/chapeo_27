@@ -26,12 +26,12 @@ public class SimulatingState : IState, IGoalListener
         this.shot = shot;
     }
 
-    /// <summary>Ejecuta el disparo.</summary>
+    /// <summary>Ejecuta el disparo, con el turbo de su equipo si lo tiene.</summary>
     public void Enter()
     {
         elapsed = 0f;
         gm.RestDetector.ResetTimer();
-        shot.Execute();
+        shot.Execute(gm.Data.GetPowerMultiplier(shot.Chapa.Side));
     }
 
     /// <summary>Espera al reposo o al tiempo de relevo, sin parar nada.</summary>

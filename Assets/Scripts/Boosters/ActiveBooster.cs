@@ -6,6 +6,8 @@
 /// </summary>
 public class ActiveBooster
 {
+    private bool skipCurrentTurn;
+
     /// <summary>Efecto que se está aplicando.</summary>
     public BoosterEffect Effect { get; }
 
@@ -20,19 +22,25 @@ public class ActiveBooster
     /// </summary>
     /// <param name="effect">Efecto que se aplica.</param>
     /// <param name="collector">Chapa que lo recogió, o null si es para todos.</param>
-    public ActiveBooster(BoosterEffect effect, Chapa collector)
+    /// <param name="startedMidTurn">True si empieza con un turno a medias, que no se descuenta.</param>
+    public ActiveBooster(BoosterEffect effect, Chapa collector, bool startedMidTurn)
     {
         Effect = effect;
         Collector = collector;
-        TurnsLeft = effect.DurationTurns;
+        Renew(startedMidTurn);
     }
 
     /// <summary>
-    /// Descuenta un turno.
+    /// Descuenta un turno, salvo el que ya estaba en juego cuando empezó el efecto.
     /// </summary>
     /// <returns>True si el efecto se ha acabado.</returns>
     public bool ConsumeTurn()
     {
+        if (skipCurrentTurn)
+        {
+            skipCurrentTurn = false;
+            return false;
+        }
         TurnsLeft--;
         return TurnsLeft <= 0;
     }
@@ -40,8 +48,10 @@ public class ActiveBooster
     /// <summary>
     /// Vuelve a poner la duración completa (el efecto se ha repetido antes de acabarse).
     /// </summary>
-    public void Renew()
+    /// <param name="startedMidTurn">True si hay un turno a medias, que no se descuenta.</param>
+    public void Renew(bool startedMidTurn)
     {
+        skipCurrentTurn = startedMidTurn;
         TurnsLeft = Effect.DurationTurns;
     }
 }

@@ -15,9 +15,11 @@ public abstract class BoosterEffect : ScriptableObject
     [Tooltip("Mensaje grande que sale al activarse.")]
     [SerializeField] private string message = "¡BOOSTER!";
     [SerializeField] private Color color = Color.white;
+    [Tooltip("Símbolo que se ve en el campo (solo en los que se recogen).")]
+    [SerializeField] private string symbol = "?";
 
     [Header("Duration")]
-    [Tooltip("Turnos que dura (cuentan los de los dos equipos: 2 = una ronda).")]
+    [Tooltip("Turnos que dura (cuentan los de los dos equipos: 2 = una ronda). En los que se recogen no cuenta el turno en juego.")]
     [SerializeField, Min(1)] private int durationTurns = 2;
 
     /// <summary>Nombre corto del booster.</summary>
@@ -28,6 +30,9 @@ public abstract class BoosterEffect : ScriptableObject
 
     /// <summary>Color con el que se muestra en la interfaz.</summary>
     public Color Color => color;
+
+    /// <summary>Símbolo que lleva en el campo.</summary>
+    public string Symbol => symbol;
 
     /// <summary>Turnos que dura el efecto.</summary>
     public int DurationTurns => durationTurns;
@@ -45,4 +50,16 @@ public abstract class BoosterEffect : ScriptableObject
     /// <param name="gm">Contexto de la partida.</param>
     /// <param name="collector">La misma chapa que recibió Apply.</param>
     public abstract void Revert(GameManager gm, Chapa collector);
+
+    /// <summary>
+    /// Indica si el efecto recogido por dos chapas es el mismo (se renueva) o son dos distintos.
+    /// Por defecto solo es el mismo si lo recoge la misma chapa.
+    /// </summary>
+    /// <param name="first">Chapa que recogió el primero (null si es para todos).</param>
+    /// <param name="second">Chapa que recoge el segundo (null si es para todos).</param>
+    /// <returns>True si hay que renovar el que ya está en marcha.</returns>
+    public virtual bool HasSameTarget(Chapa first, Chapa second)
+    {
+        return first == second;
+    }
 }

@@ -6,7 +6,7 @@ using UnityEngine;
 
 /// <summary>
 /// Controla los boosters en marcha. Cada cierto número de rondas activa un efecto para los dos equipos
-/// (el hielo). No sabe qué hace cada efecto: solo llama a Apply al empezar y a Revert al acabar.
+/// (el hielo), y también activa los que recogen las chapas. No sabe qué hace cada efecto: solo llama a Apply al empezar y a Revert al acabar.
 /// Avisa con eventos para que la interfaz y los efectos visuales reaccionen (Observer).
 /// </summary>
 public class BoosterManager : MonoBehaviour
@@ -63,8 +63,19 @@ public class BoosterManager : MonoBehaviour
 
         // After the countdown, so the new effect does not lose its first turn
         bool isSpecialRound = turnsPlayed % (roundInterval * TurnsPerRound) == 0;
-        if (isSpecialRound && roundEffect != null) Activate(roundEffect, null);
+        if (isSpecialRound && roundEffect != null) Activate(roundEffect, null, false);
 
+        OnBoostersUpdated?.Invoke();
+    }
+
+    /// <summary>
+    /// Activa un booster recogido en el campo. Lo llama el PickupSpawner.
+    /// </summary>
+    /// <param name="effect">Booster recogido.</param>
+    /// <param name="collector">Chapa que lo ha recogido.</param>
+    public void ActivatePickup(BoosterEffect effect, Chapa collector)
+    {
+        Activate(effect, collector, true);
         OnBoostersUpdated?.Invoke();
     }
 
@@ -80,16 +91,16 @@ public class BoosterManager : MonoBehaviour
         OnBoostersUpdated?.Invoke();
     }
 
-    private void Activate(BoosterEffect effect, Chapa collector)
+    private void Activate(BoosterEffect effect, Chapa collector, bool startedMidTurn)
     {
         ActiveBooster booster = FindActive(effect, collector);
         if (booster != null)
         {
-            booster.Renew(); // same effect again: longer, not stronger
+            booster.Renew(startedMidTurn); // same effect again: longer, not stronger
         }
         else
         {
-            booster = new ActiveBooster(effect, collector);
+            booster = new ActiveBooster(effect, collector, startedMidTurn);
             activeBoosters.Add(booster);
             effect.Apply(gameManager, collector);
         }
@@ -108,7 +119,7 @@ public class BoosterManager : MonoBehaviour
     {
         foreach (ActiveBooster booster in activeBoosters)
         {
-            if (booster.Effect == effect && booster.Collector == collector) return booster;
+            if (booster.Effect == effect && effect.HasSameTarget(booster.Collector, collector)) return booster;
         }
         return null;
     }

@@ -12,6 +12,8 @@ public class BoosterHUD : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private BoosterManager boosterManager;
+    [Tooltip("Para saber el nombre del equipo que ha recogido un booster.")]
+    [SerializeField] private GameManager gameManager;
 
     [Header("Message")]
     [SerializeField] private GameObject messageRoot;
@@ -56,7 +58,7 @@ public class BoosterHUD : MonoBehaviour
 
     private void HandleActivated(ActiveBooster booster)
     {
-        messageText.text = booster.Effect.Message;
+        messageText.text = WithTeamName(booster.Effect.Message, booster);
         messageText.color = booster.Effect.Color;
         messageTimer = messageTime;
         messageRoot.SetActive(true);
@@ -70,8 +72,16 @@ public class BoosterHUD : MonoBehaviour
             // Rich text: each line in the colour of its booster
             string hexColor = ColorUtility.ToHtmlStringRGB(booster.Effect.Color);
             string turns = booster.TurnsLeft == 1 ? "1 turno" : $"{booster.TurnsLeft} turnos";
-            lines.AppendLine($"<color=#{hexColor}>{booster.Effect.DisplayName}</color>  ·  {turns}");
+            string label = WithTeamName(booster.Effect.DisplayName, booster);
+            lines.AppendLine($"<color=#{hexColor}>{label}</color>  ·  {turns}");
         }
         activeText.text = lines.ToString();
+    }
+
+    /// <summary>Adds the team that collected the booster; the ones for everybody have no team.</summary>
+    private string WithTeamName(string text, ActiveBooster booster)
+    {
+        if (booster.Collector == null) return text;
+        return $"{text} {gameManager.Spawner.GetTeamData(booster.Collector.Side).TeamName}";
     }
 }

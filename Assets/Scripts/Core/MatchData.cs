@@ -10,6 +10,8 @@ public class MatchData
     private readonly int goldenGoalTurns;
     private int homeTurnsLeft;
     private int awayTurnsLeft;
+    private float homePower = 1f;
+    private float awayPower = 1f;
 
     /// <summary>Goles del equipo Home.</summary>
     public int HomeScore { get; private set; }
@@ -51,6 +53,27 @@ public class MatchData
     public int GetTurnsLeft(TeamSide side)
     {
         return side == TeamSide.Home ? homeTurnsLeft : awayTurnsLeft;
+    }
+
+    /// <summary>
+    /// Devuelve el multiplicador temporal de fuerza de un equipo (1 = sin turbo).
+    /// </summary>
+    /// <param name="side">Equipo consultado.</param>
+    /// <returns>Multiplicador de sus disparos.</returns>
+    public float GetPowerMultiplier(TeamSide side)
+    {
+        return side == TeamSide.Home ? homePower : awayPower;
+    }
+
+    /// <summary>
+    /// Multiplica la fuerza de los disparos de un equipo (booster turbo).
+    /// </summary>
+    /// <param name="side">Equipo que cambia.</param>
+    /// <param name="factor">Por cuánto se multiplica; para deshacerlo, el inverso.</param>
+    public void MultiplyPower(TeamSide side, float factor)
+    {
+        if (side == TeamSide.Home) homePower *= factor;
+        else awayPower *= factor;
     }
 
     /// <summary>
