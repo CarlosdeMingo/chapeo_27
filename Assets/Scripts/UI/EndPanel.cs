@@ -1,7 +1,8 @@
-// Descripción: pantalla final de la partida: resultado, marcador y botones de jugar otra vez y volver al menú.
+// Descripción: pantalla final de la partida: resultado, escudos, marcador y botones de jugar otra vez y volver al menú.
 
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Pantalla final (patrón Observer): está oculta y se muestra cuando el GameManager lanza
@@ -16,10 +17,10 @@ public class EndPanel : MonoBehaviour
     [SerializeField] private GameObject panelRoot;
     [SerializeField] private TMP_Text resultText;
     [SerializeField] private TMP_Text scoreText;
+    [SerializeField] private Image homeCrest;
+    [SerializeField] private Image awayCrest;
 
     [Header("Look")]
-    [SerializeField] private Color homeColor = new Color(0.3f, 0.62f, 1f);
-    [SerializeField] private Color awayColor = new Color(1f, 0.32f, 0.28f);
     [SerializeField] private Color drawColor = new Color(1f, 0.82f, 0.2f);
 
     private void Awake()
@@ -55,30 +56,32 @@ public class EndPanel : MonoBehaviour
 
     private void HandleMatchEnded(MatchResult result)
     {
-        resultText.text = ResultMessage(result);
-        resultText.color = ResultColor(result);
+        TeamData home = gameManager.Spawner.GetTeamData(TeamSide.Home);
+        TeamData away = gameManager.Spawner.GetTeamData(TeamSide.Away);
+
+        switch (result)
+        {
+            case MatchResult.HomeWins: ShowWinner(home); break;
+            case MatchResult.AwayWins: ShowWinner(away); break;
+            default: ShowDraw(); break;
+        }
+
         MatchData data = gameManager.Data;
-        scoreText.text = $"HOME {data.HomeScore} - {data.AwayScore} AWAY";
+        scoreText.text = $"{home.TeamName} {data.HomeScore} - {data.AwayScore} {away.TeamName}";
+        homeCrest.sprite = home.Crest;
+        awayCrest.sprite = away.Crest;
         panelRoot.SetActive(true);
     }
 
-    private Color ResultColor(MatchResult result)
+    private void ShowWinner(TeamData winner)
     {
-        switch (result)
-        {
-            case MatchResult.HomeWins: return homeColor;
-            case MatchResult.AwayWins: return awayColor;
-            default: return drawColor;
-        }
+        resultText.text = $"¡Gana {winner.TeamName}!";
+        resultText.color = winner.PrimaryColor;
     }
 
-    private static string ResultMessage(MatchResult result)
+    private void ShowDraw()
     {
-        switch (result)
-        {
-            case MatchResult.HomeWins: return "¡Gana HOME!";
-            case MatchResult.AwayWins: return "¡Gana AWAY!";
-            default: return "Empate";
-        }
+        resultText.text = "Empate";
+        resultText.color = drawColor;
     }
 }

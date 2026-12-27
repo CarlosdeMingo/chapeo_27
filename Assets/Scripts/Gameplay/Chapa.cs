@@ -1,14 +1,18 @@
-// Descripción: chapa de un equipo. Encapsula su Rigidbody2D y ofrece impulso, estado de movimiento y recolocación.
+// Descripción: chapa de un equipo. Encapsula su Rigidbody2D y ofrece configuración, impulso, estado de movimiento y recolocación.
 
 using UnityEngine;
 
 /// <summary>
 /// Chapa de un equipo. Envuelve el Rigidbody2D para que el resto del juego no toque la física directamente:
-/// solo puede aplicarle un impulso, preguntar si se mueve y recolocarla.
+/// solo puede configurarla con su equipo, aplicarle un impulso, preguntar si se mueve y recolocarla.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 public class Chapa : MonoBehaviour
 {
+    // Path inside the prefab, by name, so it still works if the 3D model is replaced
+    private const string DecorationsPath = "Model3D/Capsule/Decorations";
+    private const string DefaultAccessory = "King"; // the one enabled in the prefab
+
     [Header("Team")]
     [SerializeField] private TeamSide side = TeamSide.Home;
 
@@ -21,11 +25,12 @@ public class Chapa : MonoBehaviour
     [SerializeField] private GameObject highlight;
 
     private Rigidbody2D rb;
+    private float powerMultiplier = 1f;
 
     /// <summary>Equipo al que pertenece la chapa.</summary>
     public TeamSide Side => side;
 
-    /// <summary>Cuerpo físico de la chapa (lo usará el RestDetector en la F3).</summary>
+    /// <summary>Cuerpo físico de la chapa (lo usa el RestDetector).</summary>
     public Rigidbody2D Body => rb;
 
     /// <summary>Indica si la chapa todavía se está moviendo.</summary>
@@ -38,16 +43,35 @@ public class Chapa : MonoBehaviour
     }
 
     /// <summary>
-    /// Aplica un impulso instantáneo a la chapa.
+    /// Configura la chapa con los datos de su equipo: lado, estadísticas y aspecto.
+    /// La llama el TeamSpawner justo después de crearla.
+    /// </summary>
+    /// <param name="data">Datos del equipo.</param>
+    /// <param name="side">Lado del campo en el que juega.</param>
+    public void Init(TeamData data, TeamSide side)
+    {
+        this.side = side;
+
+        // Stats: only this instance changes, never the asset
+        rb.mass = data.Mass;
+        powerMultiplier = data.PowerMultiplier;
+
+        // Look: the root sprite is the coloured ring
+        GetComponent<SpriteRenderer>().color = data.PrimaryColor;
+        SetAccessory(data.Accessory);
+    }
+
+    /// <summary>
+    /// Aplica un impulso instantáneo a la chapa, multiplicado por la potencia de su equipo.
     /// </summary>
     /// <param name="impulse">Dirección y fuerza del impulso, en unidades de impulso de Unity.</param>
     public void ApplyImpulse(Vector2 impulse)
     {
-        rb.AddForce(impulse, ForceMode2D.Impulse);
+        rb.AddForce(impulse * powerMultiplier, ForceMode2D.Impulse);
     }
 
     /// <summary>
-    /// Detiene la chapa y la coloca en una posición (se usará tras cada gol).
+    /// Detiene la chapa y la coloca en una posición (se usa en cada saque).
     /// </summary>
     /// <param name="position">Posición del mundo donde colocar la chapa.</param>
     public void ResetTo(Vector2 position)
@@ -65,5 +89,21 @@ public class Chapa : MonoBehaviour
     public void SetHighlight(bool on)
     {
         if (highlight != null) highlight.SetActive(on);
+    }
+
+    private void SetAccessory(string accessoryName)
+    {
+        Transform decorations = transform.Find(DecorationsPath);
+        Transform accessory = decorations != null ? decorations.Find(accessoryName) : null;
+        if (accessory == null)
+        {
+            Debug.LogWarning($"No existe el accesorio '{accessoryName}' en {DecorationsPath}. Se deja el del prefab.");
+            return;
+        }
+
+        // Swap the default one for the team's (order matters if both are the same)
+        Transform current = decorations.Find(DefaultAccessory);
+        if (current != null) current.gameObject.SetActive(false);
+        accessory.gameObject.SetActive(true);
     }
 }

@@ -1,5 +1,5 @@
-// Descripción: HUD de la partida pintado en el videomarcador del estadio: equipos, marcador, turno,
-//              turnos restantes, cuenta atrás y animación de gol.
+// Descripción: HUD de la partida pintado en el videomarcador del estadio: equipos (escudo, nombre y color),
+//              marcador, turno, turnos restantes, cuenta atrás y animación de gol.
 
 using TMPro;
 using UnityEngine;
@@ -8,8 +8,9 @@ using UnityEngine.UI;
 /// <summary>
 /// HUD de la partida (patrón Observer): se suscribe a los eventos del GameManager y solo pinta,
 /// sin conocer la lógica del juego. Vive en un Canvas en el mundo, delante de la pantalla del
-/// marcador del estadio. La cuenta atrás es la única excepción a "solo eventos": cambia cada
-/// frame, así que se lee de MatchData en Update.
+/// marcador del estadio. El nombre, el color y el escudo salen del TeamData de cada equipo.
+/// La cuenta atrás es la única excepción a "solo eventos": cambia cada frame, así que se lee
+/// de MatchData en Update.
 /// </summary>
 public class HUD : MonoBehaviour
 {
@@ -31,21 +32,29 @@ public class HUD : MonoBehaviour
     [SerializeField] private Image homeHighlight;
     [SerializeField] private Image awayHighlight;
 
+    [Header("Team look")]
+    [SerializeField] private Image homeCrest;
+    [SerializeField] private Image awayCrest;
+    [Tooltip("Barra del color del equipo, debajo de su nombre.")]
+    [SerializeField] private Image homeBar;
+    [SerializeField] private Image awayBar;
+
     [Header("Goal animation")]
     [SerializeField] private GameObject goalOverlay;
     [SerializeField] private Image goalBackground;
     [SerializeField] private TMP_Text goalText;
     [SerializeField] private TMP_Text goalTeamText;
+    [SerializeField] private Image goalCrest;
 
     [Header("Look")]
-    [SerializeField] private Color homeColor = new Color(0.3f, 0.62f, 1f);
-    [SerializeField] private Color awayColor = new Color(1f, 0.32f, 0.28f);
     [SerializeField] private Color goldenGoalColor = new Color(1f, 0.82f, 0.2f);
     [SerializeField] private Color timerWarningColor = new Color(1f, 0.3f, 0.2f);
     [Tooltip("Segundos restantes a partir de los que la cuenta atrás se pone en rojo y late.")]
     [SerializeField] private float timerWarningSeconds = 5f;
     [Tooltip("Segundos que dura la animación de gol en el marcador.")]
     [SerializeField] private float goalAnimationTime = 1.8f;
+
+    private const float HighlightAlpha = 0.22f; // the team colour behind its block is very soft
 
     private bool isTurnRunning;
     private float goalTimer;
@@ -67,10 +76,9 @@ public class HUD : MonoBehaviour
 
     private void Start()
     {
-        homeNameText.text = "HOME";
-        awayNameText.text = "AWAY";
-        homeNameText.color = homeColor;
-        awayNameText.color = awayColor;
+        // TeamSpawner chooses the teams in Awake, so here they are already available
+        ShowTeam(TeamSide.Home, homeNameText, homeCrest, homeBar, homeHighlight);
+        ShowTeam(TeamSide.Away, awayNameText, awayCrest, awayBar, awayHighlight);
         scoreText.text = "0 - 0";
         turnText.text = "";
         timerText.text = "";
@@ -114,6 +122,12 @@ public class HUD : MonoBehaviour
 
         goalColor = TeamColor(scorer);
         goalTeamText.text = TeamName(scorer);
+        goalCrest.sprite = GetTeam(scorer).Crest;
+
+        Color textColor = ReadableTextColor(goalColor);
+        goalText.color = textColor;
+        goalTeamText.color = textColor;
+
         goalOverlay.SetActive(true);
         goalTimer = goalAnimationTime;
     }
@@ -176,13 +190,36 @@ public class HUD : MonoBehaviour
         awayHighlight.enabled = side == TeamSide.Away;
     }
 
-    private Color TeamColor(TeamSide side)
+    private void ShowTeam(TeamSide side, TMP_Text nameText, Image crest, Image bar, Image highlight)
     {
-        return side == TeamSide.Home ? homeColor : awayColor;
+        TeamData team = GetTeam(side);
+        Color color = team.PrimaryColor;
+
+        nameText.text = team.TeamName;
+        nameText.color = color;
+        crest.sprite = team.Crest;
+        bar.color = color;
+        highlight.color = new Color(color.r, color.g, color.b, HighlightAlpha);
     }
 
-    private static string TeamName(TeamSide side)
+    private TeamData GetTeam(TeamSide side)
     {
-        return side == TeamSide.Home ? "HOME" : "AWAY"; // the F5 will use TeamData names
+        return gameManager.Spawner.GetTeamData(side);
+    }
+
+    private Color TeamColor(TeamSide side)
+    {
+        return GetTeam(side).PrimaryColor;
+    }
+
+    private string TeamName(TeamSide side)
+    {
+        return GetTeam(side).TeamName;
+    }
+
+    /// <summary>Dark text on light backgrounds (e.g. a white team), white text on the rest.</summary>
+    private static Color ReadableTextColor(Color background)
+    {
+        return background.grayscale > 0.65f ? new Color(0.03f, 0.06f, 0.15f) : Color.white;
     }
 }

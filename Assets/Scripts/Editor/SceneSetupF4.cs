@@ -21,7 +21,7 @@ using UnityEngine.UI;
 public static class SceneSetupF4
 {
     private const string GameScenePath = "Assets/Scenes/Game.unity";
-    private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
+    internal const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
     private const string HomePrefabPath = "Assets/Prefabs/Chapa.prefab";
     private const string AwayPrefabPath = "Assets/Prefabs/Chapa_Away.prefab";
     private const string BallPrefabPath = "Assets/Prefabs/Ball.prefab";
@@ -35,15 +35,15 @@ public static class SceneSetupF4
     private const float ScreenFrontOffset = 0.03f;  // in front of the model so it is never hidden
     private const float CanvasWidth = 1000f;        // canvas units across the screen
 
-    // Palette: stadium screen
-    private static readonly Color ScreenGlow = new Color(0.25f, 0.65f, 1f, 0.7f);
-    private static readonly Color ScreenColor = new Color(0.03f, 0.06f, 0.15f, 1f);
+    // Palette: stadium screen (internal: SceneSetupF5 uses the same style and helpers)
+    internal static readonly Color ScreenGlow = new Color(0.25f, 0.65f, 1f, 0.7f);
+    internal static readonly Color ScreenColor = new Color(0.03f, 0.06f, 0.15f, 1f);
     private static readonly Color HomeColor = new Color(0.3f, 0.62f, 1f);
     private static readonly Color AwayColor = new Color(1f, 0.32f, 0.28f);
-    private static readonly Color SoftWhite = new Color(1f, 1f, 1f, 0.12f);
-    private static readonly Color OverlayColor = new Color(0f, 0.02f, 0.08f, 0.65f);
-    private static readonly Color ButtonColor = new Color(0.95f, 0.45f, 0.15f); // orange, like the pack's goals
-    private static readonly Color SecondaryButtonColor = new Color(0.16f, 0.3f, 0.55f);
+    internal static readonly Color SoftWhite = new Color(1f, 1f, 1f, 0.12f);
+    internal static readonly Color OverlayColor = new Color(0f, 0.02f, 0.08f, 0.65f);
+    internal static readonly Color ButtonColor = new Color(0.95f, 0.45f, 0.15f); // orange, like the pack's goals
+    internal static readonly Color SecondaryButtonColor = new Color(0.16f, 0.3f, 0.55f);
 
     /// <summary>
     /// Crea el videomarcador y la pantalla final, y asigna todas las referencias.
@@ -114,9 +114,12 @@ public static class SceneSetupF4
         // Home block (left)
         Image homeHighlight = CreateImage("HomeHighlight", screen.transform, new Color(HomeColor.r, HomeColor.g, HomeColor.b, 0.22f));
         Anchor(homeHighlight.rectTransform, 0.03f, 0.24f, 0.30f, 0.74f);
+        Image homeCrest = CreateCrest("HomeCrest", homeHighlight.transform);
+        Anchor(homeCrest.rectTransform, 0.05f, 0.37f, 0.95f, 0.97f);
         TMP_Text homeName = CreateText("HomeName", homeHighlight.transform, "HOME", 90f, FontStyles.Bold);
-        Anchor(homeName.rectTransform, 0.05f, 0.34f, 0.95f, 0.98f);
-        Anchor(CreateImage("HomeBar", homeHighlight.transform, HomeColor).rectTransform, 0.15f, 0.14f, 0.85f, 0.24f);
+        Anchor(homeName.rectTransform, 0.03f, 0.1f, 0.97f, 0.36f);
+        Image homeBar = CreateImage("HomeBar", homeHighlight.transform, HomeColor);
+        Anchor(homeBar.rectTransform, 0.1f, 0.03f, 0.9f, 0.08f);
 
         // Score (centre)
         TMP_Text score = CreateText("ScoreText", screen.transform, "0 - 0", 260f, FontStyles.Bold);
@@ -125,9 +128,12 @@ public static class SceneSetupF4
         // Away block (right)
         Image awayHighlight = CreateImage("AwayHighlight", screen.transform, new Color(AwayColor.r, AwayColor.g, AwayColor.b, 0.22f));
         Anchor(awayHighlight.rectTransform, 0.70f, 0.24f, 0.97f, 0.74f);
+        Image awayCrest = CreateCrest("AwayCrest", awayHighlight.transform);
+        Anchor(awayCrest.rectTransform, 0.05f, 0.37f, 0.95f, 0.97f);
         TMP_Text awayName = CreateText("AwayName", awayHighlight.transform, "AWAY", 90f, FontStyles.Bold);
-        Anchor(awayName.rectTransform, 0.05f, 0.34f, 0.95f, 0.98f);
-        Anchor(CreateImage("AwayBar", awayHighlight.transform, AwayColor).rectTransform, 0.15f, 0.14f, 0.85f, 0.24f);
+        Anchor(awayName.rectTransform, 0.03f, 0.1f, 0.97f, 0.36f);
+        Image awayBar = CreateImage("AwayBar", awayHighlight.transform, AwayColor);
+        Anchor(awayBar.rectTransform, 0.1f, 0.03f, 0.9f, 0.08f);
 
         // Turn countdown (bottom centre)
         Image timerPill = CreateImage("TimerPill", screen.transform, SoftWhite);
@@ -141,15 +147,18 @@ public static class SceneSetupF4
         TMP_Text awayTurns = CreateText("AwayTurnsText", screen.transform, "TURNOS 15", 56f, FontStyles.Bold);
         Anchor(awayTurns.rectTransform, 0.70f, 0.05f, 0.97f, 0.20f);
 
-        // Goal animation: the whole screen in the scorer's colour
+        // Goal animation: the whole screen in the scorer's colour, with its crest on the left.
+        // The names, colours and crests here are placeholders: HUD replaces them with the TeamData.
         Image goalBackground = CreateImage("GoalOverlay", root, HomeColor);
         Stretch(goalBackground.rectTransform, 8f);
+        Image goalCrest = CreateCrest("GoalCrest", goalBackground.transform);
+        Anchor(goalCrest.rectTransform, 0.03f, 0.08f, 0.35f, 0.92f);
         TMP_Text goalText = CreateText("GoalText", goalBackground.transform, "¡GOL!", 300f, FontStyles.Bold);
-        Anchor(goalText.rectTransform, 0f, 0.3f, 1f, 0.97f);
+        Anchor(goalText.rectTransform, 0.37f, 0.34f, 0.95f, 0.94f);
         goalText.outlineWidth = 0.15f;
         goalText.outlineColor = new Color32(0, 0, 0, 160);
         TMP_Text goalTeam = CreateText("GoalTeamText", goalBackground.transform, "HOME", 110f, FontStyles.Bold);
-        Anchor(goalTeam.rectTransform, 0f, 0.04f, 1f, 0.34f);
+        Anchor(goalTeam.rectTransform, 0.37f, 0.08f, 0.95f, 0.36f);
 
         SerializedObject so = new SerializedObject(hud);
         so.FindProperty("gameManager").objectReferenceValue = gm;
@@ -161,11 +170,16 @@ public static class SceneSetupF4
         so.FindProperty("homeTurnsText").objectReferenceValue = homeTurns;
         so.FindProperty("awayTurnsText").objectReferenceValue = awayTurns;
         so.FindProperty("homeHighlight").objectReferenceValue = homeHighlight;
+        so.FindProperty("homeCrest").objectReferenceValue = homeCrest;
+        so.FindProperty("homeBar").objectReferenceValue = homeBar;
         so.FindProperty("awayHighlight").objectReferenceValue = awayHighlight;
+        so.FindProperty("awayCrest").objectReferenceValue = awayCrest;
+        so.FindProperty("awayBar").objectReferenceValue = awayBar;
         so.FindProperty("goalOverlay").objectReferenceValue = goalBackground.gameObject;
         so.FindProperty("goalBackground").objectReferenceValue = goalBackground;
         so.FindProperty("goalText").objectReferenceValue = goalText;
         so.FindProperty("goalTeamText").objectReferenceValue = goalTeam;
+        so.FindProperty("goalCrest").objectReferenceValue = goalCrest;
         so.ApplyModifiedProperties();
 
         goalBackground.gameObject.SetActive(false); // only shown while a goal is celebrated
@@ -221,7 +235,13 @@ public static class SceneSetupF4
         Anchor(result.rectTransform, 0.05f, 0.56f, 0.95f, 0.83f);
 
         TMP_Text score = CreateText("ScoreText", box.transform, "HOME 0 - 0 AWAY", 64f, FontStyles.Normal);
-        Anchor(score.rectTransform, 0.05f, 0.38f, 0.95f, 0.54f);
+        Anchor(score.rectTransform, 0.22f, 0.37f, 0.78f, 0.53f);
+
+        // One crest at each side of the score
+        Image homeCrest = CreateCrest("HomeCrest", box.transform);
+        Anchor(homeCrest.rectTransform, 0.05f, 0.33f, 0.21f, 0.57f);
+        Image awayCrest = CreateCrest("AwayCrest", box.transform);
+        Anchor(awayCrest.rectTransform, 0.79f, 0.33f, 0.95f, 0.57f);
 
         Button playAgain = CreateButton("PlayAgainButton", box.transform, "Jugar otra vez", ButtonColor);
         Anchor(playAgain.GetComponent<RectTransform>(), 0.06f, 0.09f, 0.56f, 0.28f);
@@ -236,6 +256,8 @@ public static class SceneSetupF4
         so.FindProperty("panelRoot").objectReferenceValue = panel.gameObject;
         so.FindProperty("resultText").objectReferenceValue = result;
         so.FindProperty("scoreText").objectReferenceValue = score;
+        so.FindProperty("homeCrest").objectReferenceValue = homeCrest;
+        so.FindProperty("awayCrest").objectReferenceValue = awayCrest;
         so.ApplyModifiedProperties();
 
         panel.gameObject.SetActive(false); // hidden until the match ends
@@ -381,6 +403,8 @@ public static class SceneSetupF4
         credits.color = new Color(1f, 1f, 1f, 0.5f);
         credits.alignment = TextAlignmentOptions.Right;
         Anchor(credits.rectTransform, 0.55f, 0.005f, 0.99f, 0.045f);
+
+        SceneSetupF5.BuildTeamSelect(mainMenu); // last child, so it is drawn over the rest of the menu
     }
 
     /// <summary>
@@ -504,14 +528,14 @@ public static class SceneSetupF4
         go.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
     }
 
-    private static GameObject CreateRect(string name, Transform parent)
+    internal static GameObject CreateRect(string name, Transform parent)
     {
         GameObject go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent, false);
         return go;
     }
 
-    private static Image CreateImage(string name, Transform parent, Color color)
+    internal static Image CreateImage(string name, Transform parent, Color color)
     {
         GameObject go = CreateRect(name, parent);
         Image image = go.AddComponent<Image>();
@@ -522,8 +546,18 @@ public static class SceneSetupF4
         return image;
     }
 
+    /// <summary>Empty image for a team crest: keeps its proportions; the sprite is set at runtime.</summary>
+    internal static Image CreateCrest(string name, Transform parent)
+    {
+        Image image = CreateImage(name, parent, Color.white);
+        image.sprite = null;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
+        return image;
+    }
+
     /// <summary>Text that shrinks to fit its box (auto size), centred, white.</summary>
-    private static TMP_Text CreateText(string name, Transform parent, string text, float maxSize, FontStyles style)
+    internal static TMP_Text CreateText(string name, Transform parent, string text, float maxSize, FontStyles style)
     {
         GameObject go = CreateRect(name, parent);
         TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
@@ -540,7 +574,7 @@ public static class SceneSetupF4
         return tmp;
     }
 
-    private static Button CreateButton(string name, Transform parent, string label, Color color)
+    internal static Button CreateButton(string name, Transform parent, string label, Color color)
     {
         Image image = CreateImage(name, parent, color);
         image.raycastTarget = true; // the button must receive clicks
@@ -553,7 +587,7 @@ public static class SceneSetupF4
         return button;
     }
 
-    private static void Stretch(RectTransform rect, float inset)
+    internal static void Stretch(RectTransform rect, float inset)
     {
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
@@ -562,7 +596,7 @@ public static class SceneSetupF4
     }
 
     /// <summary>Anchors a rect to a fraction of its parent (0..1 on each axis), with no extra offset.</summary>
-    private static void Anchor(RectTransform rect, float minX, float minY, float maxX, float maxY)
+    internal static void Anchor(RectTransform rect, float minX, float minY, float maxX, float maxY)
     {
         rect.anchorMin = new Vector2(minX, minY);
         rect.anchorMax = new Vector2(maxX, maxY);
@@ -570,7 +604,7 @@ public static class SceneSetupF4
         rect.offsetMax = Vector2.zero;
     }
 
-    private static void Place(RectTransform rect, Vector2 position, Vector2 size)
+    internal static void Place(RectTransform rect, Vector2 position, Vector2 size)
     {
         rect.anchorMin = new Vector2(0.5f, 0.5f);
         rect.anchorMax = new Vector2(0.5f, 0.5f);

@@ -61,8 +61,7 @@ public static class SceneSetupF3
         HumanShotProvider human = Object.FindAnyObjectByType<HumanShotProvider>();
 
         SerializedObject spawnerSo = new SerializedObject(spawner);
-        spawnerSo.FindProperty("homeChapaPrefab").objectReferenceValue = homePrefab;
-        spawnerSo.FindProperty("awayChapaPrefab").objectReferenceValue = awayPrefab;
+        spawnerSo.FindProperty("chapaPrefab").objectReferenceValue = homePrefab;
         spawnerSo.FindProperty("formation").objectReferenceValue = formation;
         spawnerSo.FindProperty("ball").objectReferenceValue = ball;
         spawnerSo.FindProperty("ballStartPosition").vector2Value = Vector2.zero;

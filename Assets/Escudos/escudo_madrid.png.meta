@@ -1,0 +1,782 @@
+fileFormatVersion: 2
+guid: 14e166a19029c2649ad552e0ed5ab727
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8332245807150224605
+    second: escudo_madrid_0
+  - first:
+      213: -7121187100425497308
+    second: escudo_madrid_1
+  - first:
+      213: 5208018994009065798
+    second: escudo_madrid_2
+  - first:
+      213: -4035886144858615796
+    second: escudo_madrid_3
+  - first:
+      213: -8443129902437145094
+    second: escudo_madrid_4
+  - first:
+      213: -8309684278165785861
+    second: escudo_madrid_5
+  - first:
+      213: 3212927015929788155
+    second: escudo_madrid_6
+  - first:
+      213: -6239354614547319975
+    second: escudo_madrid_7
+  - first:
+      213: -9160481411909462276
+    second: escudo_madrid_8
+  - first:
+      213: 3445538106624158434
+    second: escudo_madrid_9
+  - first:
+      213: -2060719326701504053
+    second: escudo_madrid_10
+  - first:
+      213: -1737612276690006067
+    second: escudo_madrid_11
+  - first:
+      213: -6752454661887850527
+    second: escudo_madrid_12
+  - first:
+      213: 4255858532239498033
+    second: escudo_madrid_13
+  - first:
+      213: 5241124874706154939
+    second: escudo_madrid_14
+  - first:
+      213: 776580204191406011
+    second: escudo_madrid_15
+  - first:
+      213: -5777389728711353200
+    second: escudo_madrid_16
+  - first:
+      213: 2524786471714245908
+    second: escudo_madrid_17
+  - first:
+      213: 2031939393188648397
+    second: escudo_madrid_18
+  - first:
+      213: -7757281629014631187
+    second: escudo_madrid_19
+  - first:
+      213: -4631816723170891842
+    second: escudo_madrid_20
+  - first:
+      213: 7830032647633625129
+    second: escudo_madrid_21
+  - first:
+      213: -1740751172632192321
+    second: escudo_madrid_22
+  - first:
+      213: -5430780888083327995
+    second: escudo_madrid_23
+  - first:
+      213: -5073926610279192589
+    second: escudo_madrid_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: escudo_madrid_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 1206
+        height: 1263
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd45d6c5a6512a370800000000000000
+      internalID: 8332245807150224605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_1
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 967
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4255b04df067c2d90800000000000000
+      internalID: -7121187100425497308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_2
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 962
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649c5698ea9964840800000000000000
+      internalID: 5208018994009065798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_3
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 964
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0018cd2fe6adf7c0800000000000000
+      internalID: -4035886144858615796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_4
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 849
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af561cc561af3da80800000000000000
+      internalID: -8443129902437145094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_5
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 823
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf2b744fc221eac80800000000000000
+      internalID: -8309684278165785861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_6
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 805
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf630c1291c969c20800000000000000
+      internalID: 3212927015929788155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_7
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 773
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 953763c190c5969a0800000000000000
+      internalID: -6239354614547319975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_8
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 741
+        width: 28
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf6519fa0be6fd080800000000000000
+      internalID: -9160481411909462276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_9
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 597
+        width: 15
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eaa76917a201df20800000000000000
+      internalID: 3445538106624158434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_10
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 563
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9bc26c0bad663e0800000000000000
+      internalID: -2060719326701504053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_11
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 543
+        width: 9
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcfc88237d2c2e7e0800000000000000
+      internalID: -1737612276690006067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_12
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 565
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e78e34d2467a42a0800000000000000
+      internalID: -6752454661887850527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_13
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 547
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b537c59c8df0b30800000000000000
+      internalID: 4255858532239498033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_14
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 527
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5f25c0e473cb840800000000000000
+      internalID: 5241124874706154939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_15
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 527
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb7dd6ac497f6ca00800000000000000
+      internalID: 776580204191406011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_16
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 527
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c5b23d6a692dfa0800000000000000
+      internalID: -5777389728711353200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_17
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 514
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d4d3c4be7d90320800000000000000
+      internalID: 2524786471714245908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_18
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 467
+        width: 16
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5d128cc16e23c10800000000000000
+      internalID: 2031939393188648397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_19
+      rect:
+        serializedVersion: 2
+        x: 1136
+        y: 433
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec5bef4579985490800000000000000
+      internalID: -7757281629014631187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_20
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 439
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb76fae0b3b78bfb0800000000000000
+      internalID: -4631816723170891842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_21
+      rect:
+        serializedVersion: 2
+        x: 1106
+        y: 369
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920e9ed253dd9ac60800000000000000
+      internalID: 7830032647633625129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_22
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 287
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbad9e8080c97d7e0800000000000000
+      internalID: -1740751172632192321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_23
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 259
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50410d84e8df1a4b0800000000000000
+      internalID: -5430780888083327995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: escudo_madrid_24
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 53
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f728e971aac599b0800000000000000
+      internalID: -5073926610279192589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      escudo_madrid_0: 8332245807150224605
+      escudo_madrid_1: -7121187100425497308
+      escudo_madrid_10: -2060719326701504053
+      escudo_madrid_11: -1737612276690006067
+      escudo_madrid_12: -6752454661887850527
+      escudo_madrid_13: 4255858532239498033
+      escudo_madrid_14: 5241124874706154939
+      escudo_madrid_15: 776580204191406011
+      escudo_madrid_16: -5777389728711353200
+      escudo_madrid_17: 2524786471714245908
+      escudo_madrid_18: 2031939393188648397
+      escudo_madrid_19: -7757281629014631187
+      escudo_madrid_2: 5208018994009065798
+      escudo_madrid_20: -4631816723170891842
+      escudo_madrid_21: 7830032647633625129
+      escudo_madrid_22: -1740751172632192321
+      escudo_madrid_23: -5430780888083327995
+      escudo_madrid_24: -5073926610279192589
+      escudo_madrid_3: -4035886144858615796
+      escudo_madrid_4: -8443129902437145094
+      escudo_madrid_5: -8309684278165785861
+      escudo_madrid_6: 3212927015929788155
+      escudo_madrid_7: -6239354614547319975
+      escudo_madrid_8: -9160481411909462276
+      escudo_madrid_9: 3445538106624158434
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
