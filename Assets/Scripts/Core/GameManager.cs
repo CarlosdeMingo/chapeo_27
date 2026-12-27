@@ -24,6 +24,8 @@ public class GameManager : MonoBehaviour
     [Tooltip("Portería que defiende Away (derecha).")]
     [SerializeField] private Goal awayGoal;
     [SerializeField] private HumanShotProvider humanShotProvider;
+    [Tooltip("Opcional: sin él, la partida se juega sin boosters.")]
+    [SerializeField] private BoosterManager boosterManager;
 
     private StateMachine stateMachine;
 
@@ -106,6 +108,19 @@ public class GameManager : MonoBehaviour
     public void ChangeState(IState newState)
     {
         stateMachine.ChangeState(newState);
+    }
+
+    /// <summary>
+    /// Termina el turno actual: aplica las reglas de MatchData y, si la partida sigue, avisa a los
+    /// boosters. Los estados llaman aquí para que ningún turno se quede sin contar.
+    /// </summary>
+    /// <param name="preferredNext">Equipo que debería jugar después.</param>
+    /// <returns>True si la partida ha terminado.</returns>
+    public bool FinishTurn(TeamSide preferredNext)
+    {
+        bool matchOver = Data.FinishTurn(preferredNext);
+        if (!matchOver && boosterManager != null) boosterManager.FinishTurn();
+        return matchOver;
     }
 
     /// <summary>

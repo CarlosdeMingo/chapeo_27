@@ -19,10 +19,10 @@ public class ResolveTurnState : IState, IGoalListener
         this.gm = gm;
     }
 
-    /// <summary>Termina el turno en el modelo; el siguiente turno es del equipo contrario.</summary>
+    /// <summary>Termina el turno (modelo y boosters); el siguiente turno es del equipo contrario.</summary>
     public void Enter()
     {
-        matchOver = gm.Data.FinishTurn(gm.Data.CurrentTurn.Opposite());
+        matchOver = gm.FinishTurn(gm.Data.CurrentTurn.Opposite());
     }
 
     /// <summary>Pasa al siguiente turno o al final de la partida.</summary>
