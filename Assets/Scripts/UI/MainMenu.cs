@@ -1,19 +1,21 @@
-// Descripción: menú principal: botones de jugar y salir del juego.
+// Descripción: menú principal: botones de jugar (abre la selección de equipos) y salir del juego.
 
 using UnityEngine;
 
 /// <summary>
-/// Menú principal. Solo reacciona a sus botones; la carga de escenas la hace SceneLoader.
-/// En la F5 y la F7 aquí se elegirán los equipos y el modo de juego.
+/// Menú principal. Solo reacciona a sus botones: "Jugar" abre la selección de equipos, que es
+/// la que empieza la partida. En la F7 aquí se elegirá también el modo de juego.
 /// </summary>
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField] private TeamSelectUI teamSelect;
+
     /// <summary>
-    /// Empieza una partida. Lo llama el botón "Jugar".
+    /// Abre la selección de equipos. Lo llama el botón "Jugar".
     /// </summary>
     public void PlayGame()
     {
-        SceneLoader.LoadGame();
+        teamSelect.Open();
     }
 
     /// <summary>

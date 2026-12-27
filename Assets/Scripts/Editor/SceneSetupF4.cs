@@ -21,7 +21,7 @@ using UnityEngine.UI;
 public static class SceneSetupF4
 {
     private const string GameScenePath = "Assets/Scenes/Game.unity";
-    private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
+    internal const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
     private const string HomePrefabPath = "Assets/Prefabs/Chapa.prefab";
     private const string AwayPrefabPath = "Assets/Prefabs/Chapa_Away.prefab";
     private const string BallPrefabPath = "Assets/Prefabs/Ball.prefab";
@@ -35,15 +35,15 @@ public static class SceneSetupF4
     private const float ScreenFrontOffset = 0.03f;  // in front of the model so it is never hidden
     private const float CanvasWidth = 1000f;        // canvas units across the screen
 
-    // Palette: stadium screen
-    private static readonly Color ScreenGlow = new Color(0.25f, 0.65f, 1f, 0.7f);
-    private static readonly Color ScreenColor = new Color(0.03f, 0.06f, 0.15f, 1f);
+    // Palette: stadium screen (internal: SceneSetupF5 uses the same style and helpers)
+    internal static readonly Color ScreenGlow = new Color(0.25f, 0.65f, 1f, 0.7f);
+    internal static readonly Color ScreenColor = new Color(0.03f, 0.06f, 0.15f, 1f);
     private static readonly Color HomeColor = new Color(0.3f, 0.62f, 1f);
     private static readonly Color AwayColor = new Color(1f, 0.32f, 0.28f);
-    private static readonly Color SoftWhite = new Color(1f, 1f, 1f, 0.12f);
-    private static readonly Color OverlayColor = new Color(0f, 0.02f, 0.08f, 0.65f);
-    private static readonly Color ButtonColor = new Color(0.95f, 0.45f, 0.15f); // orange, like the pack's goals
-    private static readonly Color SecondaryButtonColor = new Color(0.16f, 0.3f, 0.55f);
+    internal static readonly Color SoftWhite = new Color(1f, 1f, 1f, 0.12f);
+    internal static readonly Color OverlayColor = new Color(0f, 0.02f, 0.08f, 0.65f);
+    internal static readonly Color ButtonColor = new Color(0.95f, 0.45f, 0.15f); // orange, like the pack's goals
+    internal static readonly Color SecondaryButtonColor = new Color(0.16f, 0.3f, 0.55f);
 
     /// <summary>
     /// Crea el videomarcador y la pantalla final, y asigna todas las referencias.
@@ -403,6 +403,8 @@ public static class SceneSetupF4
         credits.color = new Color(1f, 1f, 1f, 0.5f);
         credits.alignment = TextAlignmentOptions.Right;
         Anchor(credits.rectTransform, 0.55f, 0.005f, 0.99f, 0.045f);
+
+        SceneSetupF5.BuildTeamSelect(mainMenu); // last child, so it is drawn over the rest of the menu
     }
 
     /// <summary>
@@ -526,14 +528,14 @@ public static class SceneSetupF4
         go.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
     }
 
-    private static GameObject CreateRect(string name, Transform parent)
+    internal static GameObject CreateRect(string name, Transform parent)
     {
         GameObject go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent, false);
         return go;
     }
 
-    private static Image CreateImage(string name, Transform parent, Color color)
+    internal static Image CreateImage(string name, Transform parent, Color color)
     {
         GameObject go = CreateRect(name, parent);
         Image image = go.AddComponent<Image>();
@@ -545,7 +547,7 @@ public static class SceneSetupF4
     }
 
     /// <summary>Empty image for a team crest: keeps its proportions; the sprite is set at runtime.</summary>
-    private static Image CreateCrest(string name, Transform parent)
+    internal static Image CreateCrest(string name, Transform parent)
     {
         Image image = CreateImage(name, parent, Color.white);
         image.sprite = null;
@@ -555,7 +557,7 @@ public static class SceneSetupF4
     }
 
     /// <summary>Text that shrinks to fit its box (auto size), centred, white.</summary>
-    private static TMP_Text CreateText(string name, Transform parent, string text, float maxSize, FontStyles style)
+    internal static TMP_Text CreateText(string name, Transform parent, string text, float maxSize, FontStyles style)
     {
         GameObject go = CreateRect(name, parent);
         TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
@@ -572,7 +574,7 @@ public static class SceneSetupF4
         return tmp;
     }
 
-    private static Button CreateButton(string name, Transform parent, string label, Color color)
+    internal static Button CreateButton(string name, Transform parent, string label, Color color)
     {
         Image image = CreateImage(name, parent, color);
         image.raycastTarget = true; // the button must receive clicks
@@ -585,7 +587,7 @@ public static class SceneSetupF4
         return button;
     }
 
-    private static void Stretch(RectTransform rect, float inset)
+    internal static void Stretch(RectTransform rect, float inset)
     {
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
@@ -594,7 +596,7 @@ public static class SceneSetupF4
     }
 
     /// <summary>Anchors a rect to a fraction of its parent (0..1 on each axis), with no extra offset.</summary>
-    private static void Anchor(RectTransform rect, float minX, float minY, float maxX, float maxY)
+    internal static void Anchor(RectTransform rect, float minX, float minY, float maxX, float maxY)
     {
         rect.anchorMin = new Vector2(minX, minY);
         rect.anchorMax = new Vector2(maxX, maxY);
@@ -602,7 +604,7 @@ public static class SceneSetupF4
         rect.offsetMax = Vector2.zero;
     }
 
-    private static void Place(RectTransform rect, Vector2 position, Vector2 size)
+    internal static void Place(RectTransform rect, Vector2 position, Vector2 size)
     {
         rect.anchorMin = new Vector2(0.5f, 0.5f);
         rect.anchorMax = new Vector2(0.5f, 0.5f);
