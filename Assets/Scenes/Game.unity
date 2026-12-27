@@ -7980,8 +7980,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 564b8142d3a933d4bbd71ed63c096ba7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeamSpawner
-  homeChapaPrefab: {fileID: 4284659810782730009, guid: e5829d0c0a9a1ac4a8199e2a141d25c0, type: 3}
-  awayChapaPrefab: {fileID: 5934694980568142235, guid: 1a43c56cd1c738b43be0688475a66900, type: 3}
+  chapaPrefab: {fileID: 4284659810782730009, guid: e5829d0c0a9a1ac4a8199e2a141d25c0, type: 3}
+  defaultHomeTeam: {fileID: 11400000, guid: 3f6561b49438dda45b74131bf90a53b8, type: 2}
+  defaultAwayTeam: {fileID: 11400000, guid: b82129823a382df49a94a57f0b783f23, type: 2}
   formation: {fileID: 11400000, guid: 9a6a53772b14395458047c2a674b7392, type: 2}
   ball: {fileID: 1816664754}
   ballStartPosition: {x: 0, y: 0}

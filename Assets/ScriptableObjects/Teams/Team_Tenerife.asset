@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dcc8eb64b9c91ad489a73075de951c33, type: 3}
+  m_Name: Team_Tenerife
+  m_EditorClassIdentifier: Assembly-CSharp::TeamData
+  teamName: TENERIFE
+  primaryColor: {r: 0.34901962, g: 0.78039217, b: 1, a: 1}
+  crest: {fileID: 21300000, guid: e3456ffc85b27f148b014cf6ab4cf885, type: 3}
+  accessory: Hat_1
+  mass: 0.9
+  powerMultiplier: 0.98
