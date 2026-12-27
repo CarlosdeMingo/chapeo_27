@@ -35,7 +35,7 @@ public static class SceneSetupF4
     private const float ScreenFrontOffset = 0.03f;  // in front of the model so it is never hidden
     private const float CanvasWidth = 1000f;        // canvas units across the screen
 
-    // Palette: stadium screen (internal: SceneSetupF5 uses the same style and helpers)
+    // Palette: stadium screen (internal: SceneSetupF5 and F6 use the same style and helpers)
     internal static readonly Color ScreenGlow = new Color(0.25f, 0.65f, 1f, 0.7f);
     internal static readonly Color ScreenColor = new Color(0.03f, 0.06f, 0.15f, 1f);
     private static readonly Color HomeColor = new Color(0.3f, 0.62f, 1f);
@@ -503,7 +503,7 @@ public static class SceneSetupF4
 
     // ---------- UI helpers ----------
 
-    private static Transform CreateOverlayCanvas(string name)
+    internal static Transform CreateOverlayCanvas(string name)
     {
         GameObject go = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         go.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
@@ -613,7 +613,7 @@ public static class SceneSetupF4
         rect.sizeDelta = size;
     }
 
-    private static void DestroyIfExists(string name)
+    internal static void DestroyIfExists(string name)
     {
         GameObject old = GameObject.Find(name);
         if (old != null) Object.DestroyImmediate(old);

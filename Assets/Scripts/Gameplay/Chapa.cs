@@ -83,6 +83,17 @@ public class Chapa : MonoBehaviour
     }
 
     /// <summary>
+    /// Cambia el tamaño y la masa de la chapa (booster de chapa gigante).
+    /// </summary>
+    /// <param name="sizeFactor">Por cuánto se multiplica el tamaño.</param>
+    /// <param name="massFactor">Por cuánto se multiplica la masa.</param>
+    public void MultiplySize(float sizeFactor, float massFactor)
+    {
+        transform.localScale *= sizeFactor; // scales the collider, the ring and the 3D model together
+        rb.mass *= massFactor;
+    }
+
+    /// <summary>
     /// Enciende o apaga el resaltado de selección.
     /// </summary>
     /// <param name="on">True para mostrar el resaltado.</param>

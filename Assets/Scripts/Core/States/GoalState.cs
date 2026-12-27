@@ -47,7 +47,7 @@ public class GoalState : IState
         }
         else
         {
-            matchOver = wasGoldenGoal || gm.Data.FinishTurn(scorer.Opposite());
+            matchOver = wasGoldenGoal || gm.FinishTurn(scorer.Opposite());
         }
         celebrationTimer = gm.Settings.GoalCelebrationTime;
     }
