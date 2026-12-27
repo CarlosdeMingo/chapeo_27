@@ -114,9 +114,12 @@ public static class SceneSetupF4
         // Home block (left)
         Image homeHighlight = CreateImage("HomeHighlight", screen.transform, new Color(HomeColor.r, HomeColor.g, HomeColor.b, 0.22f));
         Anchor(homeHighlight.rectTransform, 0.03f, 0.24f, 0.30f, 0.74f);
+        Image homeCrest = CreateCrest("HomeCrest", homeHighlight.transform);
+        Anchor(homeCrest.rectTransform, 0.05f, 0.37f, 0.95f, 0.97f);
         TMP_Text homeName = CreateText("HomeName", homeHighlight.transform, "HOME", 90f, FontStyles.Bold);
-        Anchor(homeName.rectTransform, 0.05f, 0.34f, 0.95f, 0.98f);
-        Anchor(CreateImage("HomeBar", homeHighlight.transform, HomeColor).rectTransform, 0.15f, 0.14f, 0.85f, 0.24f);
+        Anchor(homeName.rectTransform, 0.03f, 0.1f, 0.97f, 0.36f);
+        Image homeBar = CreateImage("HomeBar", homeHighlight.transform, HomeColor);
+        Anchor(homeBar.rectTransform, 0.1f, 0.03f, 0.9f, 0.08f);
 
         // Score (centre)
         TMP_Text score = CreateText("ScoreText", screen.transform, "0 - 0", 260f, FontStyles.Bold);
@@ -125,9 +128,12 @@ public static class SceneSetupF4
         // Away block (right)
         Image awayHighlight = CreateImage("AwayHighlight", screen.transform, new Color(AwayColor.r, AwayColor.g, AwayColor.b, 0.22f));
         Anchor(awayHighlight.rectTransform, 0.70f, 0.24f, 0.97f, 0.74f);
+        Image awayCrest = CreateCrest("AwayCrest", awayHighlight.transform);
+        Anchor(awayCrest.rectTransform, 0.05f, 0.37f, 0.95f, 0.97f);
         TMP_Text awayName = CreateText("AwayName", awayHighlight.transform, "AWAY", 90f, FontStyles.Bold);
-        Anchor(awayName.rectTransform, 0.05f, 0.34f, 0.95f, 0.98f);
-        Anchor(CreateImage("AwayBar", awayHighlight.transform, AwayColor).rectTransform, 0.15f, 0.14f, 0.85f, 0.24f);
+        Anchor(awayName.rectTransform, 0.03f, 0.1f, 0.97f, 0.36f);
+        Image awayBar = CreateImage("AwayBar", awayHighlight.transform, AwayColor);
+        Anchor(awayBar.rectTransform, 0.1f, 0.03f, 0.9f, 0.08f);
 
         // Turn countdown (bottom centre)
         Image timerPill = CreateImage("TimerPill", screen.transform, SoftWhite);
@@ -141,15 +147,18 @@ public static class SceneSetupF4
         TMP_Text awayTurns = CreateText("AwayTurnsText", screen.transform, "TURNOS 15", 56f, FontStyles.Bold);
         Anchor(awayTurns.rectTransform, 0.70f, 0.05f, 0.97f, 0.20f);
 
-        // Goal animation: the whole screen in the scorer's colour
+        // Goal animation: the whole screen in the scorer's colour, with its crest on the left.
+        // The names, colours and crests here are placeholders: HUD replaces them with the TeamData.
         Image goalBackground = CreateImage("GoalOverlay", root, HomeColor);
         Stretch(goalBackground.rectTransform, 8f);
+        Image goalCrest = CreateCrest("GoalCrest", goalBackground.transform);
+        Anchor(goalCrest.rectTransform, 0.03f, 0.08f, 0.35f, 0.92f);
         TMP_Text goalText = CreateText("GoalText", goalBackground.transform, "¡GOL!", 300f, FontStyles.Bold);
-        Anchor(goalText.rectTransform, 0f, 0.3f, 1f, 0.97f);
+        Anchor(goalText.rectTransform, 0.37f, 0.34f, 0.95f, 0.94f);
         goalText.outlineWidth = 0.15f;
         goalText.outlineColor = new Color32(0, 0, 0, 160);
         TMP_Text goalTeam = CreateText("GoalTeamText", goalBackground.transform, "HOME", 110f, FontStyles.Bold);
-        Anchor(goalTeam.rectTransform, 0f, 0.04f, 1f, 0.34f);
+        Anchor(goalTeam.rectTransform, 0.37f, 0.08f, 0.95f, 0.36f);
 
         SerializedObject so = new SerializedObject(hud);
         so.FindProperty("gameManager").objectReferenceValue = gm;
@@ -161,11 +170,16 @@ public static class SceneSetupF4
         so.FindProperty("homeTurnsText").objectReferenceValue = homeTurns;
         so.FindProperty("awayTurnsText").objectReferenceValue = awayTurns;
         so.FindProperty("homeHighlight").objectReferenceValue = homeHighlight;
+        so.FindProperty("homeCrest").objectReferenceValue = homeCrest;
+        so.FindProperty("homeBar").objectReferenceValue = homeBar;
         so.FindProperty("awayHighlight").objectReferenceValue = awayHighlight;
+        so.FindProperty("awayCrest").objectReferenceValue = awayCrest;
+        so.FindProperty("awayBar").objectReferenceValue = awayBar;
         so.FindProperty("goalOverlay").objectReferenceValue = goalBackground.gameObject;
         so.FindProperty("goalBackground").objectReferenceValue = goalBackground;
         so.FindProperty("goalText").objectReferenceValue = goalText;
         so.FindProperty("goalTeamText").objectReferenceValue = goalTeam;
+        so.FindProperty("goalCrest").objectReferenceValue = goalCrest;
         so.ApplyModifiedProperties();
 
         goalBackground.gameObject.SetActive(false); // only shown while a goal is celebrated
@@ -221,7 +235,13 @@ public static class SceneSetupF4
         Anchor(result.rectTransform, 0.05f, 0.56f, 0.95f, 0.83f);
 
         TMP_Text score = CreateText("ScoreText", box.transform, "HOME 0 - 0 AWAY", 64f, FontStyles.Normal);
-        Anchor(score.rectTransform, 0.05f, 0.38f, 0.95f, 0.54f);
+        Anchor(score.rectTransform, 0.22f, 0.37f, 0.78f, 0.53f);
+
+        // One crest at each side of the score
+        Image homeCrest = CreateCrest("HomeCrest", box.transform);
+        Anchor(homeCrest.rectTransform, 0.05f, 0.33f, 0.21f, 0.57f);
+        Image awayCrest = CreateCrest("AwayCrest", box.transform);
+        Anchor(awayCrest.rectTransform, 0.79f, 0.33f, 0.95f, 0.57f);
 
         Button playAgain = CreateButton("PlayAgainButton", box.transform, "Jugar otra vez", ButtonColor);
         Anchor(playAgain.GetComponent<RectTransform>(), 0.06f, 0.09f, 0.56f, 0.28f);
@@ -236,6 +256,8 @@ public static class SceneSetupF4
         so.FindProperty("panelRoot").objectReferenceValue = panel.gameObject;
         so.FindProperty("resultText").objectReferenceValue = result;
         so.FindProperty("scoreText").objectReferenceValue = score;
+        so.FindProperty("homeCrest").objectReferenceValue = homeCrest;
+        so.FindProperty("awayCrest").objectReferenceValue = awayCrest;
         so.ApplyModifiedProperties();
 
         panel.gameObject.SetActive(false); // hidden until the match ends
@@ -519,6 +541,16 @@ public static class SceneSetupF4
         image.type = Image.Type.Sliced;
         image.color = color;
         image.raycastTarget = false;
+        return image;
+    }
+
+    /// <summary>Empty image for a team crest: keeps its proportions; the sprite is set at runtime.</summary>
+    private static Image CreateCrest(string name, Transform parent)
+    {
+        Image image = CreateImage(name, parent, Color.white);
+        image.sprite = null;
+        image.type = Image.Type.Simple;
+        image.preserveAspect = true;
         return image;
     }
 
