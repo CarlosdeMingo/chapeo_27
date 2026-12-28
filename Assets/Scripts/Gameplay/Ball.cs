@@ -1,4 +1,4 @@
-// Descripción: la pelota. Solo se mueve por colisiones; expone si se mueve, cómo recolocarla y avisa de los golpes fuertes.
+// Descripción: la pelota. Solo se mueve por colisiones; expone si se mueve, cómo recolocarla y avisa de sus choques.
 
 using System;
 using UnityEngine;
@@ -26,6 +26,9 @@ public class Ball : MonoBehaviour
     /// <summary>Se lanza cuando la pelota choca fuerte. El parámetro es la velocidad del choque.</summary>
     public event Action<float> OnHardHit;
 
+    /// <summary>Se lanza en cada choque de la pelota (para el sonido). Recibe la velocidad del choque y si ha sido contra una chapa.</summary>
+    public event Action<float, bool> OnHit;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -34,6 +37,8 @@ public class Ball : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         float speed = collision.relativeVelocity.magnitude;
+        bool hitChapa = collision.collider.GetComponent<Chapa>() != null; // otherwise a wall or a goal
+        OnHit?.Invoke(speed, hitChapa);
         if (speed >= hardHitSpeed) OnHardHit?.Invoke(speed);
     }
 

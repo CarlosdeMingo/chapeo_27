@@ -86,7 +86,7 @@ public static class SceneSetupF6
     private static void SetupPickups(GameManager gm, BoosterManager manager)
     {
         TurboBooster turbo = LoadOrCreate<TurboBooster>(TurboPath, "TURBO", "¡TURBO!", "»", TurboColor, 4);
-        GiantChapaBooster giant = LoadOrCreate<GiantChapaBooster>(GiantPath, "GIGANTE", "¡CHAPA GIGANTE!", "+", GiantColor, 4);
+        GiantChapaBooster giant = LoadOrCreate<GiantChapaBooster>(GiantPath, "GIGANTES", "¡CHAPAS GIGANTES!", "+", GiantColor, 4);
         BoosterPickup prefab = BuildPickupPrefab();
 
         // Reuse the object if it exists, to keep the values set in the Inspector

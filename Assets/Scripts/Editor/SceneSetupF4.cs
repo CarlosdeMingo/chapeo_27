@@ -399,10 +399,8 @@ public static class SceneSetupF4
         Anchor(quit.GetComponent<RectTransform>(), 0.51f, 0.07f, 0.7f, 0.17f);
         UnityEventTools.AddPersistentListener(quit.onClick, mainMenu.QuitGame);
 
-        TMP_Text credits = CreateText("CreditsText", canvas, "Arte 3D: Football Essentials 3D (Lightning Poly)", 24f, FontStyles.Normal);
-        credits.color = new Color(1f, 1f, 1f, 0.5f);
-        credits.alignment = TextAlignmentOptions.Right;
-        Anchor(credits.rectTransform, 0.55f, 0.005f, 0.99f, 0.045f);
+        // The 3D art is credited in the credits screen, so there is no credit line in the corner any more
+        SceneSetupLanguage.BuildLanguageSelector(canvas);
 
         // Screens that open over the menu
         SceneSetupF5.BuildTeamSelect(mainMenu);
@@ -573,6 +571,7 @@ public static class SceneSetupF4
         tmp.color = Color.white;
         tmp.textWrappingMode = TextWrappingModes.NoWrap;
         tmp.raycastTarget = false; // texts must not block clicks
+        go.AddComponent<LocalizedText>(); // translated to the chosen language (texts changed by scripts are left alone)
         return tmp;
     }
 

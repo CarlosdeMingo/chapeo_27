@@ -75,15 +75,15 @@ public class EndPanel : MonoBehaviour
 
     private void ShowWinner(TeamSide side, TeamData winner)
     {
-        if (MatchConfig.Mode == GameMode.TwoPlayers) resultText.text = $"¡Gana {winner.TeamName}!";
-        else resultText.text = MatchConfig.IsAI(side) ? "Has perdido" : "¡Has ganado!";
+        if (MatchConfig.Mode == GameMode.TwoPlayers) resultText.text = Localization.Format("¡Gana {0}!", winner.TeamName);
+        else resultText.text = Localization.Translate(MatchConfig.IsAI(side) ? "Has perdido" : "¡Has ganado!");
 
         resultText.color = winner.PrimaryColor;
     }
 
     private void ShowDraw()
     {
-        resultText.text = "Empate";
+        resultText.text = Localization.Translate("Empate");
         resultText.color = drawColor;
     }
 }

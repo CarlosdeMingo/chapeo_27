@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc9c4381311ccb4099518d06825f0b7, type: 3}
+  m_Name: LocalizationTable
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizationTable
+  entries:
+  - spanish: Jugar
+    english: Play
+  - spanish: "Cr\xE9ditos"
+    english: Credits
+  - spanish: Salir
+    english: Quit
+  - spanish: "F\xDATBOL DE CHAPAS"
+    english: BOTTLE CAP FOOTBALL
+  - spanish: Volver
+    english: Back
+  - spanish: ELIGE EL MODO
+    english: CHOOSE THE MODE
+  - spanish: 1 JUGADOR CONTRA LA IA
+    english: 1 PLAYER VS THE AI
+  - spanish: "F\xE1cil"
+    english: Easy
+  - spanish: Medio
+    english: Medium
+  - spanish: "Dif\xEDcil"
+    english: Hard
+  - spanish: EN EL MISMO ORDENADOR
+    english: ON THE SAME COMPUTER
+  - spanish: 2 jugadores
+    english: 2 players
+  - spanish: ELIGE LOS EQUIPOS
+    english: CHOOSE THE TEAMS
+  - spanish: JUGADOR 1
+    english: PLAYER 1
+  - spanish: JUGADOR 2
+    english: PLAYER 2
+  - spanish: "T\xDA"
+    english: YOU
+  - spanish: "IA  \xB7  {0}"
+    english: "AI  \xB7  {0}"
+  - spanish: "F\xC1CIL"
+    english: EASY
+  - spanish: MEDIO
+    english: MEDIUM
+  - spanish: "DIF\xCDCIL"
+    english: HARD
+  - spanish: EQUIPO
+    english: TEAM
+  - spanish: PESO
+    english: WEIGHT
+  - spanish: POTENCIA
+    english: POWER
+  - spanish: VELOCIDAD
+    english: SPEED
+  - spanish: "\xA1A jugar!"
+    english: Let's play!
+  - spanish: "CR\xC9DITOS"
+    english: CREDITS
+  - spanish: DESARROLLO
+    english: DEVELOPMENT
+  - spanish: PROFESOR
+    english: TEACHER
+  - spanish: ARTE 3D
+    english: 3D ART
+  - spanish: ASISTENTE DE IA
+    english: AI ASSISTANT
+  - spanish: TURNO DE {0}
+    english: '{0}''S TURN'
+  - spanish: "GOL DE ORO  \xB7  TURNO DE {0}"
+    english: "GOLDEN GOAL  \xB7  {0} TO PLAY"
+  - spanish: FINAL DEL PARTIDO
+    english: FULL TIME
+  - spanish: TURNOS {0}
+    english: TURNS {0}
+  - spanish: "\xA1GOL!"
+    english: GOAL!
+  - spanish: "\xA1Gana {0}!"
+    english: '{0} wins!'
+  - spanish: "\xA1Has ganado!"
+    english: You win!
+  - spanish: Has perdido
+    english: You lose
+  - spanish: Empate
+    english: Draw
+  - spanish: Jugar otra vez
+    english: Play again
+  - spanish: "Men\xFA"
+    english: Menu
+  - spanish: "Esc  \xB7  Pausa"
+    english: "Esc  \xB7  Pause"
+  - spanish: PAUSA
+    english: PAUSED
+  - spanish: Continuar
+    english: Resume
+  - spanish: Reiniciar
+    english: Restart
+  - spanish: "\xA1BOOSTER!"
+    english: BOOSTER!
+  - spanish: 1 turno
+    english: 1 turn
+  - spanish: '{0} turnos'
+    english: '{0} turns'
+  - spanish: HIELO
+    english: ICE
+  - spanish: "\xA1RONDA DE HIELO!"
+    english: ICE ROUND!
+  - spanish: TERREMOTO
+    english: EARTHQUAKE
+  - spanish: "\xA1TERREMOTO!"
+    english: EARTHQUAKE!
+  - spanish: TURBO
+    english: TURBO
+  - spanish: "\xA1TURBO!"
+    english: TURBO!
+  - spanish: GIGANTES
+    english: GIANTS
+  - spanish: "\xA1CHAPAS GIGANTES!"
+    english: GIANT CAPS!
+  - spanish: ESCUDOS
+    english: BADGES
+  - spanish: ABEJAS
+    english: BEES
+  - spanish: HALCONES
+    english: FALCONS
+  - spanish: REYES
+    english: KINGS
+  - spanish: ROBLES
+    english: OAKS
+  - spanish: ESPARTANOS
+    english: SPARTANS
+  - spanish: MARTILLOS
+    english: HAMMERS
+  - spanish: SONIDO
+    english: SOUND

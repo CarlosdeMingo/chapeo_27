@@ -17,6 +17,8 @@ public abstract class BoosterEffect : ScriptableObject
     [SerializeField] private Color color = Color.white;
     [Tooltip("Símbolo que se ve en el campo (solo en los que se recogen).")]
     [SerializeField] private string symbol = "?";
+    [Tooltip("Sonido al activarse (opcional).")]
+    [SerializeField] private AudioClip sound;
 
     [Header("Duration")]
     [Tooltip("Turnos que dura (cuentan los de los dos equipos: 2 = una ronda). En los que se recogen no cuenta el turno en juego.")]
@@ -33,6 +35,9 @@ public abstract class BoosterEffect : ScriptableObject
 
     /// <summary>Símbolo que lleva en el campo.</summary>
     public string Symbol => symbol;
+
+    /// <summary>Sonido que suena al activarse; puede estar vacío.</summary>
+    public AudioClip Sound => sound;
 
     /// <summary>Turnos que dura el efecto.</summary>
     public int DurationTurns => durationTurns;

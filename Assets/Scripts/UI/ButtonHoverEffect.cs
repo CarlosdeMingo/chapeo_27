@@ -1,4 +1,4 @@
-// Descripción: animación de los botones: crecen y se iluminan al pasar el ratón y se hunden al pulsarlos.
+// Descripción: animación y sonido de los botones: crecen y se iluminan al pasar el ratón y se hunden al pulsarlos.
 
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -18,6 +18,8 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
     [SerializeField] private float hoverBrighten = 0.18f;
     [Tooltip("Velocidad de la animación.")]
     [SerializeField] private float speed = 14f;
+    [Tooltip("Sonidos de la interfaz de la escena (opcional). Lo asigna Chapas › Montar sonido (F8).")]
+    [SerializeField] private UISounds sounds;
 
     private Image image;
     private Color baseColor;
@@ -49,9 +51,24 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
         image.color = Color.Lerp(image.color, targetColor, t);
     }
 
+    /// <summary>
+    /// Cambia el color de reposo del botón (por ejemplo, el botón del idioma elegido).
+    /// </summary>
+    /// <param name="color">Nuevo color de reposo.</param>
+    public void SetBaseColor(Color color)
+    {
+        baseColor = color;
+        if (image == null) image = GetComponent<Image>();
+        image.color = isHovered ? Color.Lerp(baseColor, Color.white, hoverBrighten) : baseColor;
+    }
+
     /// <summary>El ratón entra en el botón.</summary>
     /// <param name="eventData">Datos del evento.</param>
-    public void OnPointerEnter(PointerEventData eventData) { isHovered = true; }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        isHovered = true;
+        if (sounds != null) sounds.PlayHover();
+    }
 
     /// <summary>El ratón sale del botón.</summary>
     /// <param name="eventData">Datos del evento.</param>
@@ -59,7 +76,11 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
 
     /// <summary>Se pulsa el botón.</summary>
     /// <param name="eventData">Datos del evento.</param>
-    public void OnPointerDown(PointerEventData eventData) { isPressed = true; }
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        isPressed = true;
+        if (sounds != null) sounds.PlayClick();
+    }
 
     /// <summary>Se suelta el botón.</summary>
     /// <param name="eventData">Datos del evento.</param>

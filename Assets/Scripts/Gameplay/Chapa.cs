@@ -1,5 +1,6 @@
 // Descripción: chapa de un equipo. Encapsula su Rigidbody2D y ofrece configuración, impulso, estado de movimiento y recolocación.
 
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -39,6 +40,12 @@ public class Chapa : MonoBehaviour
     /// <summary>Indica si la chapa todavía se está moviendo.</summary>
     public bool IsMoving => rb.linearVelocity.sqrMagnitude > stopSpeed * stopSpeed;
 
+    /// <summary>Se lanza al disparar la chapa (para el sonido). Recibe la fuerza del impulso.</summary>
+    public event Action<float> OnShot;
+
+    /// <summary>Se lanza cuando choca con otra chapa (para el sonido). Recibe la velocidad del choque; lo avisan las dos chapas.</summary>
+    public event Action<float> OnChapaHit;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -71,6 +78,16 @@ public class Chapa : MonoBehaviour
     public void ApplyImpulse(Vector2 impulse)
     {
         rb.AddForce(impulse * powerMultiplier, ForceMode2D.Impulse);
+        OnShot?.Invoke(impulse.magnitude);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        // Both chapas report the same hit; the AudioManager's cooldown makes it sound only once
+        if (collision.collider.GetComponent<Chapa>() != null)
+        {
+            OnChapaHit?.Invoke(collision.relativeVelocity.magnitude);
+        }
     }
 
     /// <summary>
