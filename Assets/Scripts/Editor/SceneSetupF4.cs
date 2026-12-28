@@ -35,7 +35,7 @@ public static class SceneSetupF4
     private const float ScreenFrontOffset = 0.03f;  // in front of the model so it is never hidden
     private const float CanvasWidth = 1000f;        // canvas units across the screen
 
-    // Palette: stadium screen (internal: SceneSetupF5 and F6 use the same style and helpers)
+    // Palette: stadium screen (internal: the other setup tools use the same style and helpers)
     internal static readonly Color ScreenGlow = new Color(0.25f, 0.65f, 1f, 0.7f);
     internal static readonly Color ScreenColor = new Color(0.03f, 0.06f, 0.15f, 1f);
     private static readonly Color HomeColor = new Color(0.3f, 0.62f, 1f);
@@ -404,7 +404,9 @@ public static class SceneSetupF4
         credits.alignment = TextAlignmentOptions.Right;
         Anchor(credits.rectTransform, 0.55f, 0.005f, 0.99f, 0.045f);
 
-        SceneSetupF5.BuildTeamSelect(mainMenu); // last child, so it is drawn over the rest of the menu
+        // Screens that open over the menu
+        SceneSetupF5.BuildTeamSelect(mainMenu);
+        SceneSetupCredits.BuildCredits(mainMenu);
     }
 
     /// <summary>
