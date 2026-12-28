@@ -5,8 +5,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Controla los boosters en marcha. Cada cierto número de rondas activa un efecto para los dos equipos
-/// (el hielo), y también activa los que recogen las chapas. No sabe qué hace cada efecto: solo llama a Apply al empezar y a Revert al acabar.
+/// Controla los boosters en marcha. Cada cierto número de rondas activa al azar un efecto para los dos
+/// equipos (hielo o terremoto), y también activa los que recogen las chapas. No sabe qué hace cada efecto: solo llama a Apply al empezar y a Revert al acabar.
 /// Avisa con eventos para que la interfaz y los efectos visuales reaccionen (Observer).
 /// </summary>
 public class BoosterManager : MonoBehaviour
@@ -17,13 +17,14 @@ public class BoosterManager : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     [Header("Special round")]
-    [Tooltip("Efecto que se activa para los dos equipos cada cierto número de rondas.")]
-    [SerializeField] private BoosterEffect roundEffect;
-    [Tooltip("Rondas entre un efecto y el siguiente. Una ronda es un turno de cada equipo.")]
+    [Tooltip("Efectos para los dos equipos. En cada ronda especial se elige uno al azar.")]
+    [SerializeField] private List<BoosterEffect> roundEffects = new List<BoosterEffect>();
+    [Tooltip("Rondas entre una ronda especial y el siguiente. Una ronda es un turno de cada equipo.")]
     [SerializeField, Min(1)] private int roundInterval = 3;
 
     private readonly List<ActiveBooster> activeBoosters = new List<ActiveBooster>();
     private int turnsPlayed;
+    private bool isRoundEffectPending;
 
     /// <summary>Boosters en marcha (solo lectura).</summary>
     public IReadOnlyList<ActiveBooster> ActiveBoosters => activeBoosters;
@@ -39,16 +40,18 @@ public class BoosterManager : MonoBehaviour
 
     private void OnEnable()
     {
+        gameManager.OnTurnChanged += HandleTurnChanged;
         gameManager.OnMatchEnded += HandleMatchEnded;
     }
 
     private void OnDisable()
     {
+        gameManager.OnTurnChanged -= HandleTurnChanged;
         gameManager.OnMatchEnded -= HandleMatchEnded;
     }
 
     /// <summary>
-    /// Cuenta un turno terminado: descuenta la duración de los boosters y, si toca, empieza la ronda
+    /// Cuenta un turno terminado: descuenta la duración de los boosters y apunta si toca ronda
     /// especial. Lo llama GameManager.FinishTurn.
     /// </summary>
     public void FinishTurn()
@@ -61,9 +64,8 @@ public class BoosterManager : MonoBehaviour
             if (activeBoosters[i].ConsumeTurn()) EndBooster(i);
         }
 
-        // After the countdown, so the new effect does not lose its first turn
-        bool isSpecialRound = turnsPlayed % (roundInterval * TurnsPerRound) == 0;
-        if (isSpecialRound && roundEffect != null) Activate(roundEffect, null, false);
+        // It starts with the next turn: after a goal, the kickoff would undo an earthquake started now
+        if (turnsPlayed % (roundInterval * TurnsPerRound) == 0) isRoundEffectPending = true;
 
         OnBoostersUpdated?.Invoke();
     }
@@ -88,6 +90,16 @@ public class BoosterManager : MonoBehaviour
         {
             EndBooster(i);
         }
+        OnBoostersUpdated?.Invoke();
+    }
+
+    private void HandleTurnChanged(TeamSide side)
+    {
+        if (!isRoundEffectPending || roundEffects.Count == 0) return;
+
+        isRoundEffectPending = false;
+        BoosterEffect effect = roundEffects[UnityEngine.Random.Range(0, roundEffects.Count)];
+        Activate(effect, null, false); // false: the turn that starts now does count
         OnBoostersUpdated?.Invoke();
     }
 
