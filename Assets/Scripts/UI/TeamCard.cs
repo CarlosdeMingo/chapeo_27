@@ -13,6 +13,7 @@ public class TeamCard : MonoBehaviour
     private const float BackgroundAlpha = 0.22f; // same soft colour as the scoreboard
 
     [Header("Identity")]
+    [SerializeField] private TMP_Text ownerText;
     [SerializeField] private Image background;
     [SerializeField] private Image crest;
     [SerializeField] private TMP_Text nameText;
@@ -23,6 +24,15 @@ public class TeamCard : MonoBehaviour
     [SerializeField] private RectTransform massFill;
     [SerializeField] private RectTransform powerFill;
     [SerializeField] private RectTransform speedFill;
+
+    /// <summary>
+    /// Pone quién juega con este equipo.
+    /// </summary>
+    /// <param name="owner">Texto de arriba de la tarjeta (jugador 1, tú, IA...).</param>
+    public void SetOwner(string owner)
+    {
+        ownerText.text = owner;
+    }
 
     /// <summary>
     /// Muestra un equipo en la tarjeta.

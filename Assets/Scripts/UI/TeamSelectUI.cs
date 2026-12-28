@@ -42,12 +42,13 @@ public class TeamSelectUI : MonoBehaviour
         }
 
         LoadLastTeams();
+        ShowOwners();
         Refresh();
         panelRoot.SetActive(true);
     }
 
     /// <summary>
-    /// Vuelve al menú principal. Lo llama el botón "Volver".
+    /// Vuelve a la pantalla de modo, que sigue abierta detrás. Lo llama el botón "Volver".
     /// </summary>
     public void Close()
     {
@@ -95,6 +96,20 @@ public class TeamSelectUI : MonoBehaviour
 
         homeIndex = lastHome;
         awayIndex = lastAway;
+    }
+
+    private void ShowOwners()
+    {
+        if (MatchConfig.Mode == GameMode.VsAI)
+        {
+            homeCard.SetOwner("TÚ");
+            awayCard.SetOwner($"IA  ·  {MatchConfig.Difficulty.DisplayName}");
+        }
+        else
+        {
+            homeCard.SetOwner("JUGADOR 1");
+            awayCard.SetOwner("JUGADOR 2");
+        }
     }
 
     /// <summary>Moves through the list in a circle, skipping the team the rival already has.</summary>

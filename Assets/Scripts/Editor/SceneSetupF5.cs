@@ -47,7 +47,7 @@ public static class SceneSetupF5
     }
 
     /// <summary>
-    /// Crea la pantalla de selección como hija del Canvas del menú y la conecta con MainMenu.
+    /// Crea la pantalla de selección como hija del Canvas del menú y, con ella, la de modo (F7) que la abre.
     /// </summary>
     /// <param name="mainMenu">Menú principal, que está en el Canvas.</param>
     public static void BuildTeamSelect(MainMenu mainMenu)
@@ -74,12 +74,12 @@ public static class SceneSetupF5
         SceneSetupF4.Anchor(title.rectTransform, 0.05f, 0.87f, 0.95f, 0.97f);
 
         // One card per side and "VS" in the middle
-        TeamCard homeCard = BuildCard("HomeCard", box.transform, "LOCAL", out Button homePrevious, out Button homeNext);
+        TeamCard homeCard = BuildCard("HomeCard", box.transform, "JUGADOR 1", out Button homePrevious, out Button homeNext);
         SceneSetupF4.Anchor(homeCard.GetComponent<RectTransform>(), 0.03f, 0.2f, 0.44f, 0.85f);
         UnityEventTools.AddIntPersistentListener(homePrevious.onClick, teamSelect.ChangeHomeTeam, -1);
         UnityEventTools.AddIntPersistentListener(homeNext.onClick, teamSelect.ChangeHomeTeam, 1);
 
-        TeamCard awayCard = BuildCard("AwayCard", box.transform, "VISITANTE", out Button awayPrevious, out Button awayNext);
+        TeamCard awayCard = BuildCard("AwayCard", box.transform, "JUGADOR 2", out Button awayPrevious, out Button awayNext);
         SceneSetupF4.Anchor(awayCard.GetComponent<RectTransform>(), 0.56f, 0.2f, 0.97f, 0.85f);
         UnityEventTools.AddIntPersistentListener(awayPrevious.onClick, teamSelect.ChangeAwayTeam, -1);
         UnityEventTools.AddIntPersistentListener(awayNext.onClick, teamSelect.ChangeAwayTeam, 1);
@@ -102,11 +102,9 @@ public static class SceneSetupF5
         AssignTeams(so.FindProperty("availableTeams"));
         so.ApplyModifiedProperties();
 
-        SerializedObject menuSo = new SerializedObject(mainMenu);
-        menuSo.FindProperty("teamSelect").objectReferenceValue = teamSelect;
-        menuSo.ApplyModifiedProperties();
+        panel.gameObject.SetActive(false); // hidden until a mode is chosen
 
-        panel.gameObject.SetActive(false); // hidden until "Jugar" is pressed
+        SceneSetupF7.BuildModeSelect(mainMenu, teamSelect); // its reference to this screen would be lost
     }
 
     private static TeamCard BuildCard(string name, Transform parent, string sideLabel, out Button previous, out Button next)
@@ -137,6 +135,7 @@ public static class SceneSetupF5
         RectTransform speedFill = BuildStatBar("Speed", root, "VELOCIDAD", 0.03f);
 
         SerializedObject so = new SerializedObject(card);
+        so.FindProperty("ownerText").objectReferenceValue = side;
         so.FindProperty("background").objectReferenceValue = background;
         so.FindProperty("crest").objectReferenceValue = crest;
         so.FindProperty("nameText").objectReferenceValue = teamName;
