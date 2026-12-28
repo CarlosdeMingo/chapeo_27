@@ -33,6 +33,9 @@ public class Chapa : MonoBehaviour
     /// <summary>Cuerpo físico de la chapa (lo usa el RestDetector).</summary>
     public Rigidbody2D Body => rb;
 
+    /// <summary>Potencia de su equipo (la IA la necesita para calcular la fuerza).</summary>
+    public float PowerMultiplier => powerMultiplier;
+
     /// <summary>Indica si la chapa todavía se está moviendo.</summary>
     public bool IsMoving => rb.linearVelocity.sqrMagnitude > stopSpeed * stopSpeed;
 

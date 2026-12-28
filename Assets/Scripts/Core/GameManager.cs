@@ -24,6 +24,8 @@ public class GameManager : MonoBehaviour
     [Tooltip("Portería que defiende Away (derecha).")]
     [SerializeField] private Goal awayGoal;
     [SerializeField] private HumanShotProvider humanShotProvider;
+    [Tooltip("Dispara por Away en el modo contra la IA.")]
+    [SerializeField] private AIShotProvider aiShotProvider;
     [Tooltip("Opcional: sin él, la partida se juega sin boosters.")]
     [SerializeField] private BoosterManager boosterManager;
 
@@ -124,13 +126,14 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Devuelve quién dispara por un equipo (patrón Strategy). De momento siempre el jugador humano
-    /// (2 jugadores en el mismo ordenador); en la F7 un equipo podrá usar la IA.
+    /// Devuelve quién dispara por un equipo (patrón Strategy): la IA si le toca según el modo
+    /// de juego y, si no, el jugador humano. Los estados no notan la diferencia.
     /// </summary>
     /// <param name="side">Equipo que tiene el turno.</param>
     /// <returns>Proveedor de disparos de ese equipo.</returns>
     public IShotProvider GetShotProvider(TeamSide side)
     {
+        if (MatchConfig.IsAI(side) && aiShotProvider != null) return aiShotProvider;
         return humanShotProvider;
     }
 

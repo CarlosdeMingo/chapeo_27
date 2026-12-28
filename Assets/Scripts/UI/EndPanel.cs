@@ -61,8 +61,8 @@ public class EndPanel : MonoBehaviour
 
         switch (result)
         {
-            case MatchResult.HomeWins: ShowWinner(home); break;
-            case MatchResult.AwayWins: ShowWinner(away); break;
+            case MatchResult.HomeWins: ShowWinner(TeamSide.Home, home); break;
+            case MatchResult.AwayWins: ShowWinner(TeamSide.Away, away); break;
             default: ShowDraw(); break;
         }
 
@@ -73,9 +73,11 @@ public class EndPanel : MonoBehaviour
         panelRoot.SetActive(true);
     }
 
-    private void ShowWinner(TeamData winner)
+    private void ShowWinner(TeamSide side, TeamData winner)
     {
-        resultText.text = $"¡Gana {winner.TeamName}!";
+        if (MatchConfig.Mode == GameMode.TwoPlayers) resultText.text = $"¡Gana {winner.TeamName}!";
+        else resultText.text = MatchConfig.IsAI(side) ? "Has perdido" : "¡Has ganado!";
+
         resultText.color = winner.PrimaryColor;
     }
 
