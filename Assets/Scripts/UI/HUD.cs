@@ -103,12 +103,12 @@ public class HUD : MonoBehaviour
 
         if (gameManager.Data.IsGoldenGoal)
         {
-            turnText.text = $"GOL DE ORO  ·  TURNO DE {TeamName(side)}";
+            turnText.text = Localization.Format("GOL DE ORO  ·  TURNO DE {0}", TeamName(side));
             turnText.color = goldenGoalColor;
         }
         else
         {
-            turnText.text = $"TURNO DE {TeamName(side)}";
+            turnText.text = Localization.Format("TURNO DE {0}", TeamName(side));
             turnText.color = TeamColor(side);
         }
     }
@@ -139,7 +139,7 @@ public class HUD : MonoBehaviour
         RefreshTurnsLeft();
         SetHighlight(null);
         timerText.text = "";
-        turnText.text = "FINAL DEL PARTIDO";
+        turnText.text = Localization.Translate("FINAL DEL PARTIDO");
         turnText.color = Color.white;
     }
 
@@ -178,8 +178,8 @@ public class HUD : MonoBehaviour
     {
         MatchData data = gameManager.Data;
         Color color = data.IsGoldenGoal ? goldenGoalColor : Color.white; // golden goal turns in gold
-        homeTurnsText.text = $"TURNOS {data.GetTurnsLeft(TeamSide.Home)}";
-        awayTurnsText.text = $"TURNOS {data.GetTurnsLeft(TeamSide.Away)}";
+        homeTurnsText.text = Localization.Format("TURNOS {0}", data.GetTurnsLeft(TeamSide.Home));
+        awayTurnsText.text = Localization.Format("TURNOS {0}", data.GetTurnsLeft(TeamSide.Away));
         homeTurnsText.color = color;
         awayTurnsText.color = color;
     }

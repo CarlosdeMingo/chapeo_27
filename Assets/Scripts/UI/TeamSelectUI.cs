@@ -102,13 +102,13 @@ public class TeamSelectUI : MonoBehaviour
     {
         if (MatchConfig.Mode == GameMode.VsAI)
         {
-            homeCard.SetOwner("TÚ");
-            awayCard.SetOwner($"IA  ·  {MatchConfig.Difficulty.DisplayName}");
+            homeCard.SetOwner(Localization.Translate("TÚ"));
+            awayCard.SetOwner(Localization.Format("IA  ·  {0}", Localization.Translate(MatchConfig.Difficulty.DisplayName)));
         }
         else
         {
-            homeCard.SetOwner("JUGADOR 1");
-            awayCard.SetOwner("JUGADOR 2");
+            homeCard.SetOwner(Localization.Translate("JUGADOR 1"));
+            awayCard.SetOwner(Localization.Translate("JUGADOR 2"));
         }
     }
 

@@ -58,7 +58,7 @@ public class BoosterHUD : MonoBehaviour
 
     private void HandleActivated(ActiveBooster booster)
     {
-        messageText.text = WithTeamName(booster.Effect.Message, booster);
+        messageText.text = WithTeamName(Localization.Translate(booster.Effect.Message), booster);
         messageText.color = booster.Effect.Color;
         messageTimer = messageTime;
         messageRoot.SetActive(true);
@@ -71,8 +71,8 @@ public class BoosterHUD : MonoBehaviour
         {
             // Rich text: each line in the colour of its booster
             string hexColor = ColorUtility.ToHtmlStringRGB(booster.Effect.Color);
-            string turns = booster.TurnsLeft == 1 ? "1 turno" : $"{booster.TurnsLeft} turnos";
-            string label = WithTeamName(booster.Effect.DisplayName, booster);
+            string turns = booster.TurnsLeft == 1 ? Localization.Translate("1 turno") : Localization.Format("{0} turnos", booster.TurnsLeft);
+            string label = WithTeamName(Localization.Translate(booster.Effect.DisplayName), booster);
             lines.AppendLine($"<color=#{hexColor}>{label}</color>  ·  {turns}");
         }
         activeText.text = lines.ToString();

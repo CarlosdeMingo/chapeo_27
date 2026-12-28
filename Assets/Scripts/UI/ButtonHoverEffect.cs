@@ -49,6 +49,17 @@ public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerEx
         image.color = Color.Lerp(image.color, targetColor, t);
     }
 
+    /// <summary>
+    /// Cambia el color de reposo del botón (por ejemplo, el botón del idioma elegido).
+    /// </summary>
+    /// <param name="color">Nuevo color de reposo.</param>
+    public void SetBaseColor(Color color)
+    {
+        baseColor = color;
+        if (image == null) image = GetComponent<Image>();
+        image.color = isHovered ? Color.Lerp(baseColor, Color.white, hoverBrighten) : baseColor;
+    }
+
     /// <summary>El ratón entra en el botón.</summary>
     /// <param name="eventData">Datos del evento.</param>
     public void OnPointerEnter(PointerEventData eventData) { isHovered = true; }

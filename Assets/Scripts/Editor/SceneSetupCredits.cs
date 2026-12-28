@@ -102,7 +102,7 @@ public static class SceneSetupCredits
         CreateName(box.transform, "Carlos de Mingo Domínguez", 0.66f);
 
         CreateLabel(box.transform, "PROFESOR", 0.57f);
-        CreateName(box.transform, "Arturo Serrano Martinez", 0.5f);
+        CreateName(box.transform, "Arturo Serrano Martínez", 0.5f);
 
         CreateLabel(box.transform, "ARTE 3D", 0.41f);
         CreateName(box.transform, "Football Essentials 3D (Lightning Poly)", 0.34f);

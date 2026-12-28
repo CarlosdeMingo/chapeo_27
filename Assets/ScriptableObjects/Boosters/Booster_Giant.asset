@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a64c635ad287c394c96960df1f47214b, type: 3}
   m_Name: Booster_Giant
   m_EditorClassIdentifier: Assembly-CSharp::GiantChapaBooster
-  displayName: GIGANTE
-  message: "\xA1CHAPA GIGANTE!"
+  displayName: GIGANTES
+  message: "\xA1CHAPAS GIGANTES!"
   color: {r: 0.75, g: 0.45, b: 1, a: 1}
   symbol: +
   durationTurns: 4
