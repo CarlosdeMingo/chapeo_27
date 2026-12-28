@@ -15,5 +15,7 @@ MonoBehaviour:
   displayName: HIELO
   message: "\xA1RONDA DE HIELO!"
   color: {r: 0.6, g: 0.9, b: 1, a: 1}
+  symbol: '?'
+  sound: {fileID: 8300000, guid: a7f873bc7eb556f4cac0e63fb2333752, type: 3}
   durationTurns: 2
   dampingMultiplier: 0.3

@@ -16,6 +16,7 @@ MonoBehaviour:
   message: "\xA1TERREMOTO!"
   color: {r: 1, g: 0.55, b: 0.3, a: 1}
   symbol: 
+  sound: {fileID: 8300000, guid: 758efbc8d4b66cb4eb343f68178a706b, type: 3}
   durationTurns: 1
   chapaSpeedRange: {x: 4, y: 7}
   ballSpeedRange: {x: 2, y: 4}

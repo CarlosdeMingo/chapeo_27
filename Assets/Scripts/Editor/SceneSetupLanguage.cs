@@ -63,6 +63,7 @@ public static class SceneSetupLanguage
         { "PROFESOR", "TEACHER" },
         { "ARTE 3D", "3D ART" },
         { "ESCUDOS", "BADGES" },
+        { "SONIDO", "SOUND" },
         { "ASISTENTE DE IA", "AI ASSISTANT" },
         // Team names (written in Spanish in their TeamData assets)
         { "ABEJAS", "BEES" },
@@ -72,8 +73,8 @@ public static class SceneSetupLanguage
         { "ESPARTANOS", "SPARTANS" },
         { "MARTILLOS", "HAMMERS" },
         // Scoreboard
-        { "TURNO DE {0}", "{0}'S TURN" },
-        { "GOL DE ORO  ·  TURNO DE {0}", "GOLDEN GOAL  ·  {0}'S TURN" },
+        { "TURNO DE {0}", "{0} TO PLAY" },
+        { "GOL DE ORO  ·  TURNO DE {0}", "GOLDEN GOAL  ·  {0} TO PLAY" },
         { "FINAL DEL PARTIDO", "FULL TIME" },
         { "TURNOS {0}", "TURNS {0}" },
         { "¡GOL!", "GOAL!" },

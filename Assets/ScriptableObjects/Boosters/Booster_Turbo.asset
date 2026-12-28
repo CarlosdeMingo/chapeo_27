@@ -16,5 +16,6 @@ MonoBehaviour:
   message: "\xA1TURBO!"
   color: {r: 1, g: 0.75, b: 0.1, a: 1}
   symbol: "\xBB"
+  sound: {fileID: 8300000, guid: a87a6e92ddf1f004da7c6fc5d4c9f2dc, type: 3}
   durationTurns: 4
   powerMultiplier: 1.6

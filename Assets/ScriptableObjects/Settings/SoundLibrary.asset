@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd48a8f102988874fa62a0154acf6e9c, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
+  kickoffWhistle: {fileID: 8300000, guid: 309363a82d1e8a742823492b48efdfad, type: 3}
+  finalWhistle: {fileID: 8300000, guid: 24d35338415b49e4aa95af31e5ad1c40, type: 3}
+  shots:
+  - {fileID: 8300000, guid: cd287af0e784d5e468441e8d74aab478, type: 3}
+  - {fileID: 8300000, guid: 808e278713a9d86478443010c0d0a4df, type: 3}
+  - {fileID: 8300000, guid: 32bd75e2d8202a14a9f5281207782642, type: 3}
+  - {fileID: 8300000, guid: e6a39c58f126ee343a5027864fd950ee, type: 3}
+  - {fileID: 8300000, guid: 5ff3f277d13451145bedefad5f0bb762, type: 3}
+  chapaHits:
+  - {fileID: 8300000, guid: d5e5f5d764ed2f14c86c873bc29c2967, type: 3}
+  - {fileID: 8300000, guid: 27bd26243606a794d8b2d9e33b2a7b2d, type: 3}
+  - {fileID: 8300000, guid: f1bd9b84587827546a7a9941b9d395e5, type: 3}
+  - {fileID: 8300000, guid: 38d8ad3366a88f94181e5316cd0ebdc0, type: 3}
+  - {fileID: 8300000, guid: c91ba019e539d3640bfa678286bcb210, type: 3}
+  ballHits:
+  - {fileID: 8300000, guid: 91a88255e4dcf7349bd980f6e5e7e884, type: 3}
+  - {fileID: 8300000, guid: df1325a67a9b05e4fb190bd895de5270, type: 3}
+  - {fileID: 8300000, guid: 354897e4fbe0e1e409da83298d51f481, type: 3}
+  - {fileID: 8300000, guid: 4509c4b03efcbce4ebf584af4d8f05ee, type: 3}
+  - {fileID: 8300000, guid: 91c99c7f16138f24891ba2454638de75, type: 3}
+  wallHits:
+  - {fileID: 8300000, guid: 7b0575df067e4eb4b8c695e049f31349, type: 3}
+  - {fileID: 8300000, guid: ff31ef935f72a0843bc20143cfbfe2bc, type: 3}
+  - {fileID: 8300000, guid: 64e235395f7aa0e4a94c628ae35f1426, type: 3}
+  - {fileID: 8300000, guid: e049a4ea20e54bf4ea1d06013b48d9af, type: 3}
+  - {fileID: 8300000, guid: 40d895c00d1b1d140bf8db02c4ce037b, type: 3}
+  goalCheer: {fileID: 8300000, guid: ca1edd83568c46d499a3368cd5510805, type: 3}
+  crowdAmbience: {fileID: 8300000, guid: 9114f234aa38a3a4389d45a25f369a01, type: 3}
+  timerTick: {fileID: 8300000, guid: 68546fa238b0531429cd589de121c609, type: 3}
+  goldenGoal: {fileID: 8300000, guid: 36c74ff147b0df243a4edcd5018facec, type: 3}
+  victory: {fileID: 8300000, guid: 1c2d3cce3595488449b80caa569fde31, type: 3}
+  defeat: {fileID: 8300000, guid: f87e9e65c84c46046b5ba1dc74615d6d, type: 3}
+  draw: {fileID: 8300000, guid: 8e1ae3e2df1dc654ba484022db088e5f, type: 3}
+  buttonHover: {fileID: 8300000, guid: 3550007d2ad6d7343977a4844eb40f5c, type: 3}
+  buttonClick: {fileID: 8300000, guid: f7280ae00c3d61740b8081a8e28b04f6, type: 3}
+  effectsVolume: 0.9
+  hitsVolume: 0.7
+  ambienceVolume: 0.35
+  interfaceVolume: 0.5

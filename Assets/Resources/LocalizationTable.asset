@@ -76,7 +76,7 @@ MonoBehaviour:
   - spanish: TURNO DE {0}
     english: '{0}''S TURN'
   - spanish: "GOL DE ORO  \xB7  TURNO DE {0}"
-    english: "GOLDEN GOAL  \xB7  {0}'S TURN"
+    english: "GOLDEN GOAL  \xB7  {0} TO PLAY"
   - spanish: FINAL DEL PARTIDO
     english: FULL TIME
   - spanish: TURNOS {0}
@@ -139,3 +139,5 @@ MonoBehaviour:
     english: SPARTANS
   - spanish: MARTILLOS
     english: HAMMERS
+  - spanish: SONIDO
+    english: SOUND

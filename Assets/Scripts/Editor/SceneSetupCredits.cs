@@ -90,36 +90,39 @@ public static class SceneSetupCredits
         SceneSetupF4.Stretch(panel.rectTransform, 0f);
 
         Image glow = SceneSetupF4.CreateImage("Glow", panel.transform, SceneSetupF4.ScreenGlow);
-        SceneSetupF4.Place(glow.rectTransform, Vector2.zero, new Vector2(1100f, 1020f));
+        SceneSetupF4.Place(glow.rectTransform, Vector2.zero, new Vector2(1100f, 1060f));
         Image box = SceneSetupF4.CreateImage("Box", glow.transform, SceneSetupF4.ScreenColor);
         SceneSetupF4.Stretch(box.rectTransform, 8f);
 
         TMP_Text title = SceneSetupF4.CreateText("TitleText", box.transform, "CRÉDITOS", 72f, FontStyles.Bold);
-        SceneSetupF4.Anchor(title.rectTransform, 0.05f, 0.895f, 0.95f, 0.975f);
+        SceneSetupF4.Anchor(title.rectTransform, 0.05f, 0.905f, 0.95f, 0.975f);
 
-        CreateLabel(box.transform, "DESARROLLO", 0.835f);
-        CreateName(box.transform, "Jorge Beltrán Zamora", 0.775f);
-        CreateName(box.transform, "Carlos de Mingo Domínguez", 0.715f);
+        CreateLabel(box.transform, "DESARROLLO", 0.855f);
+        CreateName(box.transform, "Jorge Beltrán Zamora", 0.8f);
+        CreateName(box.transform, "Carlos de Mingo Domínguez", 0.745f);
 
-        CreateLabel(box.transform, "PROFESOR", 0.655f);
-        CreateName(box.transform, "Arturo Serrano Martínez", 0.595f);
+        CreateLabel(box.transform, "PROFESOR", 0.7f);
+        CreateName(box.transform, "Arturo Serrano Martínez", 0.645f);
 
-        CreateLabel(box.transform, "ARTE 3D", 0.535f);
-        CreateName(box.transform, "Football Essentials 3D (Lightning Poly)", 0.475f);
+        CreateLabel(box.transform, "ARTE 3D", 0.6f);
+        CreateName(box.transform, "Football Essentials 3D (Lightning Poly)", 0.545f);
         Button artLink = SceneSetupF4.CreateButton("ArtLinkButton", box.transform,
             "lightning-poly.itch.io/football-essentials-3d", SceneSetupF4.SecondaryButtonColor);
-        SceneSetupF4.Anchor(artLink.GetComponent<RectTransform>(), 0.18f, 0.42f, 0.82f, 0.47f);
+        SceneSetupF4.Anchor(artLink.GetComponent<RectTransform>(), 0.18f, 0.497f, 0.82f, 0.54f);
         UnityEventTools.AddPersistentListener(artLink.onClick, credits.OpenArtPage);
 
-        CreateLabel(box.transform, "ESCUDOS", 0.36f);
-        CreateName(box.transform, "Team Badges (mikobrzu)", 0.3f);
+        CreateLabel(box.transform, "ESCUDOS", 0.45f);
+        CreateName(box.transform, "Team Badges (mikobrzu)", 0.395f);
         Button badgesLink = SceneSetupF4.CreateButton("BadgesLinkButton", box.transform,
             "mikobrzu.itch.io/team-badges-original-pixel-art", SceneSetupF4.SecondaryButtonColor);
-        SceneSetupF4.Anchor(badgesLink.GetComponent<RectTransform>(), 0.18f, 0.245f, 0.82f, 0.295f);
+        SceneSetupF4.Anchor(badgesLink.GetComponent<RectTransform>(), 0.18f, 0.347f, 0.82f, 0.39f);
         UnityEventTools.AddPersistentListener(badgesLink.onClick, credits.OpenBadgesPage);
 
-        CreateLabel(box.transform, "ASISTENTE DE IA", 0.185f);
-        CreateName(box.transform, "Claude (Anthropic)", 0.125f);
+        CreateLabel(box.transform, "SONIDO", 0.3f);
+        CreateName(box.transform, "Kenney  ·  Freesound: strongbot, FoolBoyMedia, FlatHill, craigsmith", 0.245f);
+
+        CreateLabel(box.transform, "ASISTENTE DE IA", 0.2f);
+        CreateName(box.transform, "Claude (Anthropic)", 0.145f);
 
         Button back = SceneSetupF4.CreateButton("BackButton", box.transform, "Volver", SceneSetupF4.ButtonColor);
         SceneSetupF4.Anchor(back.GetComponent<RectTransform>(), 0.38f, 0.02f, 0.62f, 0.1f);
@@ -138,13 +141,13 @@ public static class SceneSetupCredits
         TMP_Text label = SceneSetupF4.CreateText("Label", parent, text, 30f, FontStyles.Bold);
         label.color = LabelColor;
         label.characterSpacing = 8f;
-        SceneSetupF4.Anchor(label.rectTransform, 0.05f, bottom, 0.95f, bottom + 0.045f);
+        SceneSetupF4.Anchor(label.rectTransform, 0.05f, bottom, 0.95f, bottom + 0.04f);
     }
 
     private static void CreateName(Transform parent, string text, float bottom)
     {
         TMP_Text name = SceneSetupF4.CreateText("Name", parent, text, 44f, FontStyles.Bold);
-        SceneSetupF4.Anchor(name.rectTransform, 0.05f, bottom, 0.95f, bottom + 0.06f);
+        SceneSetupF4.Anchor(name.rectTransform, 0.05f, bottom, 0.95f, bottom + 0.055f);
     }
 
     private static void DestroyChild(Transform parent, string name)
