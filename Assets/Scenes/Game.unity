@@ -1733,6 +1733,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 293508662}
+  - component: {fileID: 293508663}
   m_Layer: 0
   m_Name: Walls
   m_TagString: Untagged
@@ -1761,6 +1762,22 @@ Transform:
   - {fileID: 853728949}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &293508663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 293508661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 943feb677b0ebcd48a642f0786b64bec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WallBumper
+  ball: {fileID: 1816664754}
+  minGap: 0.9
+  targetGap: 1.5
+  slowSpeed: 1.5
 --- !u!1 &327295733
 GameObject:
   m_ObjectHideFlags: 0
