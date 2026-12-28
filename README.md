@@ -21,7 +21,7 @@ Each team takes turns flicking one of its caps: drag back to aim (like a slingsh
 | Aim and shoot | Click one of your caps, drag back and release |
 | Pause | Esc |
 
-Each team has 12 turns of 15 seconds. If time runs out, the turn is lost.
+Each team has 18 turns of 15 seconds. If time runs out, the turn is lost.
 
 ## Opening the project
 
