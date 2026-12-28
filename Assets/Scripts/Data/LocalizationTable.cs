@@ -25,6 +25,7 @@ public class LocalizationTable : ScriptableObject
     [SerializeField] private List<Entry> entries = new List<Entry>();
 
     private Dictionary<string, string> english;
+    private int builtCount; // entries when the dictionary was built
 
     /// <summary>Entradas de la tabla (las usa la herramienta del editor).</summary>
     public List<Entry> Entries => entries;
@@ -47,7 +48,7 @@ public class LocalizationTable : ScriptableObject
     /// <returns>True si el texto está en la tabla.</returns>
     public bool TryGetEnglish(string spanish, out string result)
     {
-        if (english == null) BuildDictionary();
+        if (english == null || builtCount != entries.Count) BuildDictionary(); // also catches rows added by the editor tool
         return english.TryGetValue(spanish, out result);
     }
 
@@ -55,6 +56,7 @@ public class LocalizationTable : ScriptableObject
     {
         // A dictionary makes each lookup instant instead of walking the whole list
         english = new Dictionary<string, string>();
+        builtCount = entries.Count;
         foreach (Entry entry in entries)
         {
             if (string.IsNullOrEmpty(entry.spanish) || string.IsNullOrEmpty(entry.english)) continue;

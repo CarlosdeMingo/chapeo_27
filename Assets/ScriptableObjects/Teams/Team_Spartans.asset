@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcc8eb64b9c91ad489a73075de951c33, type: 3}
-  m_Name: Team_Madrid
+  m_Name: Team_Spartans
   m_EditorClassIdentifier: Assembly-CSharp::TeamData
-  teamName: MADRID
-  primaryColor: {r: 0.9490196, g: 0.9490196, b: 0.9490196, a: 1}
-  crest: {fileID: 21300000, guid: 14e166a19029c2649ad552e0ed5ab727, type: 3}
-  accessory: King
-  mass: 1
-  powerMultiplier: 1.05
+  teamName: ESPARTANOS
+  primaryColor: {r: 0.8392, g: 0.1882, b: 0.1647, a: 1}
+  crest: {fileID: 21300000, guid: c353677c7c26471a9133594ac78291f2, type: 3}
+  accessory: Head_Band
+  mass: 1.2
+  powerMultiplier: 1.12

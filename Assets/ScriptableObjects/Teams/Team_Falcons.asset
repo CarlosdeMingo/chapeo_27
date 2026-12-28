@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcc8eb64b9c91ad489a73075de951c33, type: 3}
-  m_Name: Team_Aranjuez
+  m_Name: Team_Falcons
   m_EditorClassIdentifier: Assembly-CSharp::TeamData
-  teamName: ARANJUEZ
-  primaryColor: {r: 1, g: 0.5019608, b: 0.101960786, a: 1}
-  crest: {fileID: 21300000, guid: 0dd511077863d9e4b8dce505a4978648, type: 3}
-  accessory: Horn
-  mass: 1.1
-  powerMultiplier: 1.08
+  teamName: HALCONES
+  primaryColor: {r: 0.1843, g: 0.5490, b: 1.0000, a: 1}
+  crest: {fileID: 21300000, guid: ecf249d386bf45b5b209a05eb7557175, type: 3}
+  accessory: Hat_1
+  mass: 0.9
+  powerMultiplier: 0.98

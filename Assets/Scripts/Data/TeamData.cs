@@ -10,7 +10,7 @@ using UnityEngine;
 public class TeamData : ScriptableObject
 {
     [Header("Identity")]
-    [Tooltip("Nombre corto, tal y como se verá en el marcador.")]
+    [Tooltip("Nombre corto en español, tal y como se verá en el marcador. Su traducción va en Resources/LocalizationTable.")]
     [SerializeField] private string teamName = "EQUIPO";
     [Tooltip("Color del aro de las chapas y de los textos del equipo.")]
     [SerializeField] private Color primaryColor = Color.white;
@@ -28,8 +28,8 @@ public class TeamData : ScriptableObject
     [Range(0.5f, 2f)]
     [SerializeField] private float powerMultiplier = 1f;
 
-    /// <summary>Nombre corto del equipo.</summary>
-    public string TeamName => teamName;
+    /// <summary>Nombre corto del equipo, traducido al idioma elegido.</summary>
+    public string TeamName => Localization.Translate(teamName);
 
     /// <summary>Color principal del equipo.</summary>
     public Color PrimaryColor => primaryColor;

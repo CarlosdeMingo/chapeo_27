@@ -1,4 +1,4 @@
-// Descripción: pantalla de créditos del menú principal, con un enlace a la página del arte 3D.
+// Descripción: pantalla de créditos del menú principal, con enlaces a las páginas del arte 3D y de los escudos.
 
 using UnityEngine;
 
@@ -12,6 +12,8 @@ public class CreditsUI : MonoBehaviour
     [SerializeField] private GameObject panelRoot;
     [Tooltip("Página del pack de arte 3D.")]
     [SerializeField] private string artUrl = "https://lightning-poly.itch.io/football-essentials-3d";
+    [Tooltip("Página del pack de escudos.")]
+    [SerializeField] private string badgesUrl = "https://mikobrzu.itch.io/team-badges-original-pixel-art";
 
     private void Awake()
     {
@@ -40,5 +42,13 @@ public class CreditsUI : MonoBehaviour
     public void OpenArtPage()
     {
         Application.OpenURL(artUrl);
+    }
+
+    /// <summary>
+    /// Abre la página del pack de escudos en el navegador. Lo llama el botón con la dirección.
+    /// </summary>
+    public void OpenBadgesPage()
+    {
+        Application.OpenURL(badgesUrl);
     }
 }

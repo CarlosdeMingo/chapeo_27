@@ -62,7 +62,15 @@ public static class SceneSetupLanguage
         { "DESARROLLO", "DEVELOPMENT" },
         { "PROFESOR", "TEACHER" },
         { "ARTE 3D", "3D ART" },
+        { "ESCUDOS", "BADGES" },
         { "ASISTENTE DE IA", "AI ASSISTANT" },
+        // Team names (written in Spanish in their TeamData assets)
+        { "ABEJAS", "BEES" },
+        { "HALCONES", "FALCONS" },
+        { "REYES", "KINGS" },
+        { "ROBLES", "OAKS" },
+        { "ESPARTANOS", "SPARTANS" },
+        { "MARTILLOS", "HAMMERS" },
         // Scoreboard
         { "TURNO DE {0}", "{0}'S TURN" },
         { "GOL DE ORO  ·  TURNO DE {0}", "GOLDEN GOAL  ·  {0}'S TURN" },

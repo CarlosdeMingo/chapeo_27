@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcc8eb64b9c91ad489a73075de951c33, type: 3}
-  m_Name: Team_Barca
+  m_Name: Team_Bees
   m_EditorClassIdentifier: Assembly-CSharp::TeamData
-  teamName: "BAR\xC7A"
-  primaryColor: {r: 0.5999999, g: 0.13018857, b: 0.33539355, a: 1}
-  crest: {fileID: 21300000, guid: 59997464a775b574ab09330633ded4b5, type: 3}
+  teamName: ABEJAS
+  primaryColor: {r: 1.0000, g: 0.6902, b: 0.1216, a: 1}
+  crest: {fileID: 21300000, guid: f1d72b0fb9ce49989d324ca2e94578c6, type: 3}
   accessory: Headphone_1
   mass: 0.85
   powerMultiplier: 0.95

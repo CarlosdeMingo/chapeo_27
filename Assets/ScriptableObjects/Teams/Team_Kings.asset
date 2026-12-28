@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcc8eb64b9c91ad489a73075de951c33, type: 3}
-  m_Name: Team_Getafe
+  m_Name: Team_Kings
   m_EditorClassIdentifier: Assembly-CSharp::TeamData
-  teamName: GETAFE
-  primaryColor: {r: 0.12156863, g: 0.4, b: 0.8980392, a: 1}
-  crest: {fileID: 21300000, guid: fb505e52c4565824486c2e0dfef146d6, type: 3}
-  accessory: Hat_2
-  mass: 1.35
-  powerMultiplier: 1.2
+  teamName: REYES
+  primaryColor: {r: 0.9490, g: 0.9490, b: 0.9490, a: 1}
+  crest: {fileID: 21300000, guid: 511c716dc40a4f939a944753ae9e1a46, type: 3}
+  accessory: King
+  mass: 1
+  powerMultiplier: 1.05

@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dcc8eb64b9c91ad489a73075de951c33, type: 3}
-  m_Name: Team_Atleti
+  m_Name: Team_Hammers
   m_EditorClassIdentifier: Assembly-CSharp::TeamData
-  teamName: ATLETI
-  primaryColor: {r: 0.8784314, g: 0.12941177, b: 0.16078432, a: 1}
-  crest: {fileID: 21300000, guid: daa4127eabf7a714492ea53b3118a65a, type: 3}
-  accessory: Head_Band
-  mass: 1.2
-  powerMultiplier: 1.12
+  teamName: MARTILLOS
+  primaryColor: {r: 0.6902, g: 0.3765, b: 0.2431, a: 1}
+  crest: {fileID: 21300000, guid: 59190ab39c364b6b83ad0e888343216c, type: 3}
+  accessory: Hat_2
+  mass: 1.35
+  powerMultiplier: 1.2
