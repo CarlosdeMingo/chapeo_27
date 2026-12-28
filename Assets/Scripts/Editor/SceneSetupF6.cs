@@ -1,5 +1,5 @@
 // Descripción: herramienta de editor que añade los boosters a la escena Game: gestor, objetos del campo,
-//              capa de hielo e interfaz.
+//              efectos visuales (hielo y terremoto) e interfaz.
 
 using TMPro;
 using UnityEditor;
@@ -17,12 +17,14 @@ public static class SceneSetupF6
     private const string ParentFolder = "Assets/ScriptableObjects";
     private const string BoostersFolder = ParentFolder + "/Boosters";
     private const string IcePath = BoostersFolder + "/Booster_Ice.asset";
+    private const string EarthquakePath = BoostersFolder + "/Booster_Earthquake.asset";
     private const string TurboPath = BoostersFolder + "/Booster_Turbo.asset";
     private const string GiantPath = BoostersFolder + "/Booster_Giant.asset";
     private const string ChapaPrefabPath = "Assets/Prefabs/Chapa.prefab";
     private const string PickupPrefabPath = "Assets/Prefabs/BoosterPickup.prefab";
 
     private static readonly Color IceTextColor = new Color(0.6f, 0.9f, 1f);
+    private static readonly Color EarthquakeColor = new Color(1f, 0.55f, 0.3f);
     private static readonly Color TurboColor = new Color(1f, 0.75f, 0.1f);
     private static readonly Color GiantColor = new Color(0.75f, 0.45f, 1f);
 
@@ -51,21 +53,28 @@ public static class SceneSetupF6
         BoosterManager manager = SetupManager(gm);
         SetupPickups(gm, manager);
         BuildIceView(manager, field.GetComponent<SpriteRenderer>());
+        SetupEarthquakeView(manager);
         BuildBoosterUi(manager, gm);
 
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveOpenScenes();
-        Debug.Log("[SceneSetupF6] Boosters montados: BoosterManager, PickupSpawner, IceOverlay y BoosterUI.");
+        Debug.Log("[SceneSetupF6] Boosters montados: BoosterManager, PickupSpawner, IceOverlay, EarthquakeView y BoosterUI.");
     }
 
     private static BoosterManager SetupManager(GameManager gm)
     {
+        IceBooster ice = LoadOrCreate<IceBooster>(IcePath, "HIELO", "¡RONDA DE HIELO!", "", IceTextColor, 2);
+        EarthquakeBooster earthquake = LoadOrCreate<EarthquakeBooster>(EarthquakePath, "TERREMOTO", "¡TERREMOTO!", "", EarthquakeColor, 1);
+
         BoosterManager manager = gm.GetComponent<BoosterManager>();
         if (manager == null) manager = gm.gameObject.AddComponent<BoosterManager>();
 
         SerializedObject managerSo = new SerializedObject(manager);
         managerSo.FindProperty("gameManager").objectReferenceValue = gm;
-        managerSo.FindProperty("roundEffect").objectReferenceValue = LoadOrCreate<IceBooster>(IcePath, "HIELO", "¡RONDA DE HIELO!", "", IceTextColor, 2);
+        SerializedProperty effects = managerSo.FindProperty("roundEffects");
+        effects.arraySize = 2;
+        effects.GetArrayElementAtIndex(0).objectReferenceValue = ice;
+        effects.GetArrayElementAtIndex(1).objectReferenceValue = earthquake;
         managerSo.ApplyModifiedProperties();
 
         SerializedObject gmSo = new SerializedObject(gm);
@@ -181,6 +190,25 @@ public static class SceneSetupF6
 
         SerializedObject so = new SerializedObject(go.AddComponent<IceView>());
         so.FindProperty("boosterManager").objectReferenceValue = manager;
+        so.ApplyModifiedProperties();
+    }
+
+    private static void SetupEarthquakeView(BoosterManager manager)
+    {
+        MatchCamera matchCamera = Object.FindAnyObjectByType<MatchCamera>();
+        if (matchCamera == null)
+        {
+            Debug.LogWarning("[SceneSetupF6] No hay MatchCamera: el terremoto no hará temblar la cámara. Ejecuta antes Montar efectos de partida (F8).");
+            return;
+        }
+
+        // Reuse the object if it exists, to keep the values set in the Inspector
+        EarthquakeView view = Object.FindAnyObjectByType<EarthquakeView>();
+        if (view == null) view = new GameObject("EarthquakeView").AddComponent<EarthquakeView>();
+
+        SerializedObject so = new SerializedObject(view);
+        so.FindProperty("boosterManager").objectReferenceValue = manager;
+        so.FindProperty("matchCamera").objectReferenceValue = matchCamera;
         so.ApplyModifiedProperties();
     }
 
