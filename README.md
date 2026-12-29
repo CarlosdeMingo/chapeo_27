@@ -4,6 +4,8 @@ Turn-based bottle cap football game for PC and Mac, made in **Unity 6** as the f
 
 Each team takes turns flicking one of its caps: drag back to aim (like a slingshot) and release to shoot, and everything bounces with real physics. The team with the most goals when the turns run out wins; a draw goes to golden goal.
 
+▶ Play it on itch.io: carlosdemingo.itch.io/chapeo-27 (Windows and macOS)
+
 ## Features
 
 - **Two modes:** 1 player vs the AI (easy, medium or hard) or 2 players on the same computer.
